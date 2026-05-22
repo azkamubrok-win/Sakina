@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+<title>Sakina — Platform Kesehatan Islami</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+<style>
+:root {
+  --teal:#2d8c8c; --teal-dark:#1d6b6b; --teal-light:#e8f5f5; --teal-mid:#4aadad;
+  --green:#4cce6e; --cream:#faf8f5; --navy:#1a2e3b; --text:#2c3e3e; --muted:#6b8080;
+  --shadow-sm:0 2px 12px rgba(45,140,140,0.08); --shadow-md:0 8px 32px rgba(45,140,140,0.14);
+  --radius:16px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;line-height:1.6;overflow-x:hidden;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(45,140,140,0.3); }
+  50% { box-shadow: 0 0 20px rgba(45,140,140,0.6), 0 0 40px rgba(45,140,140,0.3); }
+}
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(4); opacity: 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes correctPop {
+  0% { transform: scale(1); background: #edfbf2; }
+  50% { transform: scale(1.03); background: #d4f5e0; }
+  100% { transform: scale(1); background: #edfbf2; }
+}
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.animate-fadeInUp { animation: fadeInUp 0.6s ease forwards; }
+.animate-fadeInScale { animation: fadeInScale 0.5s ease forwards; }
+.animate-bounceIn { animation: bounceIn 0.6s ease forwards; }
+.animate-pulse { animation: pulse 0.5s ease; }
+.animate-shake { animation: shake 0.5s ease; }
+.animate-slideInRight { animation: slideInRight 0.5s ease forwards; }
+.animate-slideInLeft { animation: slideInLeft 0.5s ease forwards; }
+.animate-glow { animation: glow 2s infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* Ripple Effect */
+.ripple-container { position: relative; overflow: hidden; }
+.ripple-effect {
+  position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  animation: ripple 0.6s linear;
+  pointer-events: none;
+}
+
+/* Confetti */
+.confetti-piece {
+  position: fixed; width: 10px; height: 10px;
+  top: -10px; z-index: 9999;
+  animation: confetti-fall 3s linear forwards;
+}
+
+/* ── HEADER ── */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(45,140,140,0.1);
+  padding:0 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:68px;
+}
+.logo{font-family:'Lora',serif;font-size:20px;font-weight:700;color:var(--navy);
+  display:flex;align-items:center;gap:10px;text-decoration:none;transition:0.3s;}
+.logo:hover { transform: scale(1.05); }
+.logo-box{width:38px;height:38px;border:2px solid var(--navy);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;transition:0.3s;}
+.logo:hover .logo-box { border-color: var(--teal); transform: rotate(15deg); }
+nav{display:flex;align-items:center;gap:4px;}
+nav a{padding:8px 18px;font-size:14px;font-weight:500;color:var(--muted);
+  text-decoration:none;border-radius:8px;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);cursor:pointer;
+  position:relative;overflow:hidden;}
+nav a:hover{color:var(--teal);background:var(--teal-light);transform:translateY(-2px);}
+nav a.active{color:var(--teal);background:var(--teal-light);font-weight:600;}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;opacity:0;transition:opacity 0.4s ease;}
+.page.active{display:block;opacity:1;animation:fadeInUp 0.5s ease forwards;}
+
+/* ══════════════════════════════════════════
+   HOME PAGE
+══════════════════════════════════════════ */
+.hero{
+  position:relative;min-height:100vh;
+  background:linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display:flex;align-items:flex-end;overflow:hidden;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,
+    rgba(255,255,255,0.02) 0%,
+    rgba(30,100,100,0.3) 40%,
+    rgba(29,107,107,0.75) 65%,
+    rgba(26,46,59,0.96) 100%);
+}
+.hero-particles {
+  position: absolute; inset: 0; overflow: hidden;
+}
+.hero-particle {
+  position: absolute; width: 4px; height: 4px;
+  background: rgba(126,232,200,0.4); border-radius: 50%;
+  animation: float 4s ease-in-out infinite;
+}
+.hero-content{position:relative;z-index:2;padding:0 40px 72px;width:100%;max-width:640px;}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.22);color:#fff;
+  font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 14px;border-radius:50px;margin-bottom:18px;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+.hero-content h1{
+  font-family:'Lora',serif;font-size:52px;font-weight:700;
+  line-height:1.1;color:#fff;margin-bottom:24px;
+  text-shadow:0 2px 20px rgba(0,0,0,0.2);
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+.hero-content h1 em{color:#7ee8c8;font-style:italic;}
+.hero-ayat{
+  background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.18);border-radius:14px;
+  padding:18px 22px;margin-bottom:30px;max-width:520px;
+  animation: fadeInUp 0.8s ease 0.6s both;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.hero-ayat:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(126,232,200,0.2); }
+.ayat-arab{font-size:19px;color:rgba(255,255,255,.95);text-align:right;direction:rtl;
+  line-height:2;margin-bottom:10px;font-family:'Times New Roman',serif;}
+.ayat-trans{font-size:13px;color:rgba(255,255,255,.78);line-height:1.65;}
+.ayat-trans strong{color:#fff;}
+.hero-btns{display:flex;flex-direction:column;gap:10px;max-width:300px;animation: fadeInUp 0.8s ease 0.8s both;}
+.btn-hero-primary{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--teal);color:#fff;padding:15px 28px;border-radius:50px;
+  font-size:15px;font-weight:600;text-decoration:none;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  box-shadow:0 6px 24px rgba(45,140,140,0.4);border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;position:relative;overflow:hidden;
+}
+.btn-hero-primary:hover{background:var(--teal-dark);transform:translateY(-3px) scale(1.02);
+  box-shadow:0 10px 32px rgba(45,140,140,0.5);}
+.btn-hero-primary:active{transform:translateY(0) scale(0.98);}
+.btn-hero-secondary{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);
+  border:1.5px solid rgba(255,255,255,0.3);color:#fff;
+  padding:14px 28px;border-radius:50px;font-size:15px;font-weight:500;
+  text-decoration:none;transition:all 0.3s;cursor:pointer;font-family:'DM Sans',sans-serif;
+}
+.btn-hero-secondary:hover{background:rgba(255,255,255,0.2);transform:translateY(-2px);}
+
+/* SECTION BASE */
+.section{padding:80px 64px;}
+.section-head{margin-bottom:48px;}
+.stag{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--teal-light);color:var(--teal);
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 14px;border-radius:50px;margin-bottom:14px;
+}
+.section-head h2{font-family:'Lora',serif;font-size:34px;font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:10px;}
+.section-head p{font-size:15px;color:var(--muted);max-width:520px;}
+
+/* CHAT */
+.chat-section{background:var(--cream);}
+.chat-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start;}
+.chat-info h3{font-family:'Lora',serif;font-size:24px;font-weight:700;color:var(--navy);margin-bottom:12px;}
+.chat-info p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:20px;}
+.feat-list{list-style:none;}
+.feat-list li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;
+  border-bottom:1px solid rgba(45,140,140,0.1);font-size:14px;color:#4a6060;
+  transition: all 0.3s; cursor: default;}
+.feat-list li:hover { transform: translateX(5px); color: var(--teal); }
+.feat-list li:last-child{border:none;}
+.ck{width:22px;height:22px;flex-shrink:0;border-radius:50%;background:var(--teal-light);
+  display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:11px;transition:0.3s;}
+.feat-list li:hover .ck { background: var(--teal); color: #fff; transform: scale(1.1); }
+
+.chatbox{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-md);
+  overflow:hidden;border:1px solid rgba(45,140,140,0.1);transition:0.3s;}
+.chatbox:hover { box-shadow: 0 12px 40px rgba(45,140,140,0.18); }
+.chat-hdr{background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+  padding:16px 20px;display:flex;align-items:center;gap:12px;}
+.chat-ava{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;font-size:19px;}
+.chat-hdr-info h4{color:#fff;font-size:14px;font-weight:600;}
+.chat-hdr-info span{color:rgba(255,255,255,.6);font-size:12px;}
+.chat-online{margin-left:auto;display:flex;align-items:center;gap:6px;}
+.chat-online .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+.chat-online small{color:rgba(255,255,255,.7);font-size:11px;}
+.chat-msgs{padding:18px;height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+.msg{max-width:82%;opacity:0;animation:fadeInUp 0.4s ease forwards;}
+.msg.bot{align-self:flex-start;}
+.msg.user{align-self:flex-end;}
+.msg-bbl{padding:10px 15px;border-radius:14px;font-size:13.5px;line-height:1.55;transition:0.2s;}
+.msg-bbl:hover { transform: scale(1.02); }
+.msg.bot .msg-bbl{background:var(--teal-light);color:var(--text);border-bottom-left-radius:4px;}
+.msg.user .msg-bbl{background:var(--teal);color:#fff;border-bottom-right-radius:4px;}
+.msg-time{font-size:11px;color:#bbb;margin-top:4px;padding:0 4px;}
+.msg.user .msg-time{text-align:right;}
+.chat-tags{padding:0 16px 12px;display:flex;gap:8px;flex-wrap:wrap;}
+.ctag{background:var(--teal-light);border:1px solid rgba(45,140,140,.2);color:var(--teal);
+  padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer;transition:all 0.3s;
+  position:relative;overflow:hidden;}
+.ctag:hover{background:var(--teal);color:#fff;transform:translateY(-2px);box-shadow:0 4px 12px rgba(45,140,140,0.3);}
+.ctag:active{transform:scale(0.95);}
+.chat-inp{padding:12px 16px;border-top:1px solid #f0f0f0;display:flex;gap:10px;}
+.chat-inp input{flex:1;border:1.5px solid #e0ecec;border-radius:25px;padding:10px 16px;
+  font-size:13.5px;outline:none;font-family:'DM Sans',sans-serif;transition:all 0.3s;}
+.chat-inp input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,140,140,0.1);}
+.send-btn{width:40px;height:40px;border-radius:50%;background:var(--teal);border:none;
+  color:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;
+  transition:all 0.3s;flex-shrink:0;}
+.send-btn:hover{background:var(--teal-dark);transform:scale(1.1) rotate(15deg);}
+.send-btn:active{transform:scale(0.9);}
+
+/* TRACKER */
+.tracker-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  padding:24px;border:1px solid rgba(45,140,140,.08);transition:all 0.3s;}
+.card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+.card h4{font-family:'Lora',serif;font-size:16px;font-weight:700;color:var(--navy);
+  margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.mood-emojis{display:flex;justify-content:space-between;margin-bottom:14px;}
+.mood-emoji{text-align:center;cursor:pointer;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);padding:8px;border-radius:12px;}
+.mood-emoji i{font-size:28px;display:block;margin-bottom:5px;transition:all 0.3s;}
+.mood-emoji span{font-size:11px;color:#aaa;transition:0.3s;}
+.mood-emoji:hover { transform: translateY(-5px); }
+.mood-emoji:hover i { transform: scale(1.3); }
+.mood-emoji.active{background:var(--teal-light);animation:bounceIn 0.4s ease;}
+.mood-emoji.active i{transform:scale(1.2);}
+.mood-emoji.active span{color:var(--teal);font-weight:600;}
+.mood-feedback{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;
+  animation: fadeInUp 0.4s ease;}
+.mood-feedback.show { display: block; }
+.mood-feedback p{font-size:13px;line-height:1.65;margin-bottom:10px;}
+.mood-feedback button{background:var(--teal);color:#fff;border:none;padding:8px 16px;
+  border-radius:20px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;
+  transition:0.3s;}
+.mood-feedback button:hover { transform: scale(1.05); }
+
+/* QUIZ SECTION - DICTIONARY INTEGRATED */
+.quiz-section { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 80px 64px; }
+.quiz-section .section-head h2 { color: #fff; }
+.quiz-section .section-head p { color: rgba(255,255,255,0.6); }
+.quiz-section .stag { background: rgba(126,232,200,0.15); color: #7ee8c8; }
+
+.quiz-container {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.quiz-main {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius); padding: 28px; backdrop-filter: blur(10px);
+}
+.quiz-sidebar {
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+/* Quiz Card */
+.quiz-card-new {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  border-radius: var(--radius); padding: 24px; color: #fff;
+  transition: all 0.3s;
+}
+.quiz-card-new:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(45,140,140,0.3); }
+.quiz-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.quiz-progress-bar { flex: 1; height: 6px; background: rgba(255,255,255,0.2); border-radius: 3px; overflow: hidden; }
+.quiz-progress-fill { height: 100%; background: #7ee8c8; border-radius: 3px; transition: width 0.5s ease; }
+.quiz-progress-text { font-size: 12px; color: rgba(255,255,255,0.7); }
+.quiz-category-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.15); padding: 4px 12px;
+  border-radius: 20px; font-size: 11px; margin-bottom: 12px;
+  color: #7ee8c8; font-weight: 600;
+}
+.quiz-question {
+  font-size: 16px; font-weight: 600; line-height: 1.6;
+  margin-bottom: 20px; color: #fff;
+  animation: fadeInUp 0.4s ease;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+.quiz-option {
+  background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 12px; padding: 14px 18px; font-size: 14px; cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1); color: #fff;
+  font-family: 'DM Sans', sans-serif; display: flex; align-items: center; gap: 10px;
+  position: relative; overflow: hidden;
+}
+.quiz-option:hover { background: rgba(255,255,255,0.15); transform: translateX(5px); border-color: rgba(255,255,255,0.4); }
+.quiz-option:active { transform: scale(0.98); }
+.quiz-option.correct {
+  background: rgba(76,206,110,0.3); border-color: var(--green);
+  animation: correctPop 0.5s ease;
+}
+.quiz-option.wrong {
+  background: rgba(231,76,60,0.3); border-color: #e74c3c;
+  animation: wrongShake 0.4s ease;
+}
+.quiz-option.disabled { pointer-events: none; opacity: 0.6; }
+.quiz-option-letter {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.quiz-option.correct .quiz-option-letter { background: var(--green); color: #fff; }
+.quiz-option.wrong .quiz-option-letter { background: #e74c3c; color: #fff; }
+
+.quiz-feedback {
+  margin-top: 16px; padding: 14px 18px; border-radius: 12px;
+  font-size: 13px; line-height: 1.6; display: none;
+  animation: fadeInUp 0.4s ease;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct { background: rgba(76,206,110,0.15); color: #7ee8c8; border: 1px solid rgba(76,206,110,0.3); }
+.quiz-feedback.wrong { background: rgba(231,76,60,0.15); color: #ff8a80; border: 1px solid rgba(231,76,60,0.3); }
+.quiz-feedback .feedback-title { font-weight: 700; margin-bottom: 4px; font-size: 14px; }
+.quiz-feedback .feedback-explain { opacity: 0.85; }
+
+.quiz-next-btn {
+  margin-top: 16px; width: 100%; background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.3); color: #fff;
+  padding: 12px; border-radius: 12px; cursor: pointer; font-size: 14px;
+  font-weight: 600; font-family: 'DM Sans', sans-serif;
+  transition: all 0.3s; display: none;
+}
+.quiz-next-btn.show { display: block; animation: fadeInUp 0.3s ease; }
+.quiz-next-btn:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+
+/* Quiz Score Panel */
+.quiz-score-panel {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius); padding: 24px; backdrop-filter: blur(10px);
+}
+.quiz-score-panel h4 { font-family: 'Lora', serif; font-size: 16px; color: #fff; margin-bottom: 16px; }
+.score-display {
+  text-align: center; padding: 20px; background: rgba(0,0,0,0.2);
+  border-radius: 12px; margin-bottom: 16px;
+}
+.score-number { font-size: 48px; font-weight: 700; color: #7ee8c8; }
+.score-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+.score-stats { display: flex; gap: 12px; }
+.score-stat {
+  flex: 1; text-align: center; padding: 12px;
+  background: rgba(0,0,0,0.2); border-radius: 10px;
+}
+.score-stat-num { font-size: 20px; font-weight: 700; color: #fff; }
+.score-stat-label { font-size: 11px; color: rgba(255,255,255,0.5); }
+.score-stat.correct-stat .score-stat-num { color: var(--green); }
+.score-stat.wrong-stat .score-stat-num { color: #e74c3c; }
+.score-stat.streak-stat .score-stat-num { color: #f6a623; }
+
+/* Dictionary Panel */
+.dict-panel {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius); padding: 24px; backdrop-filter: blur(10px);
+}
+.dict-panel h4 { font-family: 'Lora', serif; font-size: 16px; color: #fff; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px; }
+.dict-word {
+  background: rgba(0,0,0,0.2); border-radius: 12px; padding: 16px; margin-bottom: 12px;
+  transition: all 0.3s; cursor: pointer; animation: fadeInUp 0.4s ease;
+}
+.dict-word:hover { background: rgba(0,0,0,0.3); transform: translateX(3px); }
+.dict-word-arabic { font-size: 22px; color: #fff; font-family: 'Times New Roman', serif;
+  direction: rtl; margin-bottom: 4px; }
+.dict-word-latin { font-size: 14px; font-weight: 600; color: #7ee8c8; margin-bottom: 4px; }
+.dict-word-meaning { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+.dict-tag { display: inline-block; background: rgba(126,232,200,0.15); color: #7ee8c8;
+  font-size: 10px; padding: 2px 8px; border-radius: 10px; margin-top: 6px; font-weight: 600; }
+
+/* Quiz Category Selector */
+.quiz-categories {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.quiz-cat-btn {
+  padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  cursor: pointer; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.15); transition: all 0.3s;
+  font-family: 'DM Sans', sans-serif;
+}
+.quiz-cat-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+.quiz-cat-btn.active { background: #7ee8c8; color: #0f2027; border-color: #7ee8c8; }
+
+/* Quiz Result Modal */
+.quiz-result-modal {
+  display: none; text-align: center; padding: 20px 0;
+  animation: bounceIn 0.6s ease;
+}
+.quiz-result-modal.show { display: block; }
+.quiz-result-icon { font-size: 64px; margin-bottom: 12px; animation: float 2s ease-in-out infinite; }
+.quiz-result-title { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.quiz-result-subtitle { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 20px; line-height: 1.6; }
+.quiz-result-score-big {
+  font-size: 56px; font-weight: 700; color: #7ee8c8;
+  margin-bottom: 8px; animation: pulse 2s infinite;
+}
+.quiz-restart-btn {
+  background: #7ee8c8; color: #0f2027; border: none;
+  padding: 14px 28px; border-radius: 50px; font-size: 15px;
+  font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: all 0.3s; margin-top: 16px;
+}
+.quiz-restart-btn:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(126,232,200,0.3); }
+
+/* RECO */
+.reco-section{background:var(--cream);}
+.reco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.reco-card{background:#fff;border-radius:var(--radius);padding:26px 22px;
+  box-shadow:var(--shadow-sm);border:1px solid rgba(45,140,140,.08);
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden;}
+.reco-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--teal);
+  transition:height 0.3s;}
+.reco-card:hover::before { height: 6px; }
+.reco-card.c2::before{background:var(--green);}
+.reco-card.c3::before{background:#2196f3;}
+.reco-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:var(--shadow-md);}
+.reco-icon{width:50px;height:50px;border-radius:12px;background:var(--teal-light);
+  display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px;
+  transition:all 0.3s;}
+.reco-card:hover .reco-icon { transform: scale(1.1) rotate(5deg); }
+.reco-card.c2 .reco-icon{background:#edfbf2;}
+.reco-card.c3 .reco-icon{background:#e8f3ff;}
+.reco-card h4{font-family:'Lora',serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.reco-card p{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* ══════════════════════════════════════════
+   SPIRITUAL PAGE
+══════════════════════════════════════════ */
+.spiritual-page{background:linear-gradient(160deg,#0f2027,#1d3a3a,#2d8c8c);min-height:100vh;}
+.spiritual-page .section-head h2{color:#fff;}
+.spiritual-page .section-head p{color:rgba(255,255,255,.6);}
+.spiritual-page .stag{background:rgba(255,255,255,.12);color:#7ee8c8;}
+
+.spirit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.spirit-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--radius);padding:24px;backdrop-filter:blur(10px);transition:all 0.3s;}
+.spirit-card:hover{background:rgba(255,255,255,.11);transform:translateY(-3px);}
+.spirit-card.full{grid-column:1/-1;}
+.spirit-card-hd{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.spirit-icon{width:40px;height:40px;border-radius:10px;background:rgba(126,232,200,.15);
+  display:flex;align-items:center;justify-content:center;color:#7ee8c8;font-size:20px;flex-shrink:0;
+  transition:0.3s;}
+.spirit-card:hover .spirit-icon { transform: rotate(10deg) scale(1.1); }
+.spirit-card-hd h4{font-family:'Lora',serif;font-size:15px;font-weight:700;color:#fff;}
+.spirit-card-hd p{font-size:12px;color:rgba(255,255,255,.45);margin-top:2px;}
+
+.spirit-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.spirit-tab{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.6);
+  border:1px solid rgba(255,255,255,.1);transition:all 0.3s;font-family:'DM Sans',sans-serif;}
+.spirit-tab.active{background:#7ee8c8;color:#0f2027;border-color:#7ee8c8;transform:scale(1.05);}
+.spirit-tab:hover{background:rgba(255,255,255,.15);transform:translateY(-2px);}
+
+.daily-box{background:rgba(0,0,0,.2);border-radius:12px;padding:16px 18px;margin-bottom:14px;min-height:100px;
+  transition:0.3s;}
+.daily-box:hover { background: rgba(0,0,0,0.3); }
+.daily-arab{font-size:18px;color:rgba(255,255,255,.92);text-align:right;direction:rtl;
+  line-height:1.9;font-family:'Times New Roman',serif;margin-bottom:8px;}
+.daily-text{font-size:13px;color:rgba(255,255,255,.75);line-height:1.65;font-style:italic;}
+.daily-src{font-size:11px;color:#7ee8c8;font-weight:600;margin-top:8px;}
+
+.spirit-nav{display:flex;align-items:center;justify-content:space-between;}
+.spirit-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#fff;padding:7px 16px;border-radius:20px;font-size:12px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:6px;transition:all 0.3s;}
+.spirit-btn:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);}
+.spirit-counter{font-size:12px;color:rgba(255,255,255,.4);}
+
+.reminder-list{display:flex;flex-direction:column;gap:10px;}
+.reminder-item{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.2);border-radius:10px;padding:12px 14px;
+  transition:0.3s;}
+.reminder-item:hover { background: rgba(0,0,0,0.3); transform: translateX(3px); }
+.reminder-time{font-size:13px;font-weight:700;color:#7ee8c8;min-width:44px;}
+.reminder-label{font-size:13px;color:rgba(255,255,255,.8);flex:1;}
+.rtoggle{width:38px;height:21px;border-radius:11px;background:rgba(255,255,255,.15);
+  cursor:pointer;position:relative;transition:all 0.3s;flex-shrink:0;border:none;}
+.rtoggle.on{background:#7ee8c8;}
+.rtoggle::after{content:'';position:absolute;width:15px;height:15px;border-radius:50%;
+  background:#fff;top:3px;left:3px;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);}
+.rtoggle.on::after{left:20px;}
+
+/* ══════════════════════════════════════════
+   GAME PAGE
+══════════════════════════════════════════ */
+.game-page{background:var(--cream);min-height:100vh;}
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.game-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  overflow:hidden;border:1px solid rgba(45,140,140,.08);transition:all 0.3s;}
+.game-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+.game-card-hd{padding:18px 22px;display:flex;align-items:center;gap:12px;}
+.game-card-hd.teal{background:linear-gradient(135deg,var(--teal),var(--teal-dark));}
+.game-card-hd.navy{background:linear-gradient(135deg,#1a2e3b,#2d4a5a);}
+.game-card-hd h4{font-family:'Lora',serif;font-size:16px;font-weight:700;color:#fff;}
+.game-card-hd p{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px;}
+.game-icon{width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;font-size:21px;color:#fff;flex-shrink:0;}
+.game-body{padding:20px 22px;}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.6);padding:32px 64px;
+  display:flex;align-items:center;justify-content:space-between;font-size:13px;}
+.footer-logo{font-family:'Lora',serif;font-size:18px;color:var(--teal-mid);font-weight:700;}
+footer a{color:var(--teal-mid);text-decoration:none;}
+
+/* TOOLTIP */
+.tooltip {
+  position: relative;
+}
+.tooltip::after {
+  content: attr(data-tip);
+  position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(5px);
+  background: var(--navy); color: #fff; padding: 6px 12px; border-radius: 8px;
+  font-size: 11px; white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: all 0.3s; z-index: 10;
+}
+.tooltip:hover::after { opacity: 1; transform: translateX(-50%) translateY(-5px); }
+
+/* ══════════════════════════════════════════
+   MODAL OVERLAY (Login/Register)
+══════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+  display: flex; align-items: flex-start; justify-content: center;
+  opacity: 0; pointer-events: none; transition: all 0.3s;
+  overflow-y: auto; padding: 24px 16px;
+}
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: #fff; border-radius: 24px; padding: 40px;
+  width: 100%; max-width: 440px; box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+  animation: fadeInScale 0.3s ease;
+  position: relative; flex-shrink: 0;
+  margin: auto;
+}
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--teal-light); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--teal); font-size: 16px; transition: 0.3s;
+}
+.modal-close:hover { background: var(--teal); color: #fff; transform: rotate(90deg); }
+.modal-logo {
+  text-align: center; margin-bottom: 28px;
+}
+.modal-logo .logo-icon {
+  width: 56px; height: 56px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 26px; color: #fff; margin-bottom: 10px;
+}
+.modal-logo h3 {
+  font-family: 'Lora', serif; font-size: 22px; font-weight: 700;
+  color: var(--navy);
+}
+.modal-logo p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.modal-tabs {
+  display: flex; background: var(--teal-light); border-radius: 12px;
+  padding: 4px; margin-bottom: 24px;
+}
+.modal-tab {
+  flex: 1; text-align: center; padding: 9px;
+  border-radius: 9px; font-size: 13px; font-weight: 600;
+  cursor: pointer; color: var(--muted); transition: all 0.3s;
+  border: none; background: none; font-family: 'DM Sans', sans-serif;
+}
+.modal-tab.active { background: #fff; color: var(--teal); box-shadow: 0 2px 8px rgba(45,140,140,0.15); }
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block; font-size: 12px; font-weight: 600;
+  color: var(--navy); margin-bottom: 6px; letter-spacing: 0.04em;
+}
+.form-group input {
+  width: 100%; border: 1.5px solid #e0ecec; border-radius: 12px;
+  padding: 12px 16px; font-size: 14px; outline: none;
+  font-family: 'DM Sans', sans-serif; transition: all 0.3s; color: var(--text);
+}
+.form-group input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(45,140,140,0.1); }
+.form-group input::placeholder { color: #b0c4c4; }
+.btn-form-primary {
+  width: 100%; background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: #fff; border: none; border-radius: 12px; padding: 14px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: all 0.3s; margin-top: 4px;
+}
+.btn-form-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,140,140,0.35); }
+.form-divider {
+  text-align: center; font-size: 12px; color: var(--muted);
+  margin: 14px 0; position: relative;
+}
+.form-divider::before, .form-divider::after {
+  content: ''; position: absolute; top: 50%; width: 42%;
+  height: 1px; background: #e0ecec;
+}
+.form-divider::before { left: 0; }
+.form-divider::after { right: 0; }
+.modal-form { display: none; }
+.modal-form.active { display: block; animation: fadeInUp 0.3s ease; }
+
+/* ══════════════════════════════════════════
+   DASHBOARD PAGE
+══════════════════════════════════════════ */
+.dashboard-page { background: var(--cream); min-height: 100vh; }
+.dashboard-page .section-head h2 { color: var(--navy); }
+
+/* Dashboard Header / Profile Banner */
+.dash-banner {
+  background: linear-gradient(135deg, #0f2027, #2d8c8c);
+  padding: 40px 64px 80px;
+  position: relative; overflow: hidden;
+}
+.dash-banner::after {
+  content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 60px; background: var(--cream);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.dash-banner-particles {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.dash-profile {
+  display: flex; align-items: center; gap: 24px; position: relative; z-index: 1;
+}
+.dash-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, #7ee8c8, var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; border: 3px solid rgba(255,255,255,0.3);
+  flex-shrink: 0; transition: 0.3s; cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.dash-avatar:hover { transform: scale(1.05); border-color: #7ee8c8; }
+.dash-avatar-edit {
+  position: absolute; inset: 0; background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: 0.3s; font-size: 18px; color: #fff;
+}
+.dash-avatar:hover .dash-avatar-edit { opacity: 1; }
+.dash-user-info h2 {
+  font-family: 'Lora', serif; font-size: 24px; font-weight: 700; color: #fff;
+}
+.dash-user-info p { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+.dash-user-meta {
+  display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap;
+}
+.dash-meta-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85);
+  font-size: 12px; padding: 5px 12px; border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.dash-edit-btn {
+  margin-left: auto; background: rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255,255,255,0.3); color: #fff;
+  padding: 9px 18px; border-radius: 20px; font-size: 12px;
+  font-weight: 600; cursor: pointer; transition: 0.3s;
+  font-family: 'DM Sans', sans-serif; align-self: flex-start;
+  display: flex; align-items: center; gap: 6px;
+}
+.dash-edit-btn:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+
+/* Dashboard Stats Row */
+.dash-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  padding: 0 64px; margin-top: -40px; position: relative; z-index: 2;
+  margin-bottom: 32px;
+}
+.dash-stat-card {
+  background: #fff; border-radius: var(--radius);
+  box-shadow: var(--shadow-md); padding: 20px;
+  text-align: center; transition: all 0.3s;
+  border: 1px solid rgba(45,140,140,0.08);
+}
+.dash-stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(45,140,140,0.18); }
+.dash-stat-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 10px;
+}
+.dash-stat-icon.teal { background: var(--teal-light); }
+.dash-stat-icon.green { background: #edfbf2; }
+.dash-stat-icon.gold { background: #fff8e6; }
+.dash-stat-icon.blue { background: #e8f3ff; }
+.dash-stat-num {
+  font-size: 28px; font-weight: 700; color: var(--navy);
+  font-family: 'Lora', serif;
+}
+.dash-stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* Dashboard Content Grid */
+.dash-content {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  padding: 0 64px 48px;
+}
+.dash-card {
+  background: #fff; border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); padding: 24px;
+  border: 1px solid rgba(45,140,140,0.08); transition: all 0.3s;
+}
+.dash-card:hover { box-shadow: var(--shadow-md); }
+.dash-card.full { grid-column: 1 / -1; }
+.dash-card h4 {
+  font-family: 'Lora', serif; font-size: 16px; font-weight: 700;
+  color: var(--navy); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.dash-card h4 small {
+  font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600;
+  background: var(--teal-light); color: var(--teal);
+  padding: 2px 8px; border-radius: 10px; margin-left: auto;
+}
+
+/* Emotion Chart */
+.emotion-bars {
+  display: flex; align-items: flex-end; gap: 8px;
+  height: 120px; margin-bottom: 12px;
+}
+.emotion-bar-wrap {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 4px; height: 100%;
+}
+.emotion-bar {
+  width: 100%; border-radius: 8px 8px 0 0;
+  transition: height 0.8s cubic-bezier(0.4,0,0.2,1);
+  position: relative; cursor: pointer;
+}
+.emotion-bar:hover { filter: brightness(1.1); transform: scaleX(1.05); }
+.emotion-bar-label { font-size: 10px; color: var(--muted); text-align: center; }
+.emotion-bar-val { font-size: 11px; font-weight: 600; color: var(--navy); }
+.emotion-legend {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+}
+.emotion-legend-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+}
+.legend-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+
+/* Mood Weekly Dots */
+.mood-week {
+  display: flex; gap: 6px; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.mood-day {
+  flex: 1; text-align: center; padding: 8px 4px;
+  border-radius: 10px; background: var(--teal-light);
+  transition: 0.3s; cursor: pointer;
+}
+.mood-day:hover { transform: translateY(-3px); background: var(--teal); }
+.mood-day:hover .mday-emoji, .mood-day:hover .mday-label { color: #fff; }
+.mood-day.today { border: 2px solid var(--teal); }
+.mday-emoji { font-size: 18px; display: block; margin-bottom: 2px; }
+.mday-label { font-size: 9px; color: var(--muted); }
+
+/* Activity List */
+.activity-list { display: flex; flex-direction: column; gap: 10px; }
+.activity-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px; border-radius: 12px;
+  border: 1px solid rgba(45,140,140,0.08);
+  transition: all 0.3s; cursor: default;
+}
+.activity-item:hover { background: var(--teal-light); transform: translateX(4px); }
+.activity-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.activity-icon.teal { background: var(--teal-light); }
+.activity-icon.green { background: #edfbf2; }
+.activity-icon.gold { background: #fff8e6; }
+.activity-icon.blue { background: #e8f3ff; }
+.activity-info { flex: 1; }
+.activity-info strong {
+  display: block; font-size: 13px; font-weight: 600;
+  color: var(--navy); margin-bottom: 2px;
+}
+.activity-info span { font-size: 11px; color: var(--muted); }
+.activity-time { font-size: 11px; color: var(--muted); flex-shrink: 0; }
+.activity-badge {
+  font-size: 10px; font-weight: 700; padding: 2px 8px;
+  border-radius: 10px; flex-shrink: 0;
+}
+.activity-badge.done { background: #edfbf2; color: #1d7a41; }
+.activity-badge.streak { background: #fff8e6; color: #d68910; }
+
+/* Chat History */
+.chat-history-list { display: flex; flex-direction: column; gap: 10px; }
+.chat-hist-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px; border-radius: 12px;
+  border: 1px solid rgba(45,140,140,0.08);
+  cursor: pointer; transition: all 0.3s;
+}
+.chat-hist-item:hover { background: var(--teal-light); transform: translateX(4px); }
+.chat-hist-ava {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.chat-hist-info { flex: 1; min-width: 0; }
+.chat-hist-info strong {
+  display: block; font-size: 13px; font-weight: 600;
+  color: var(--navy); margin-bottom: 3px;
+}
+.chat-hist-info span {
+  font-size: 12px; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: block;
+}
+.chat-hist-meta { text-align: right; flex-shrink: 0; }
+.chat-hist-meta time { font-size: 11px; color: var(--muted); display: block; margin-bottom: 4px; }
+.chat-hist-meta .msg-count {
+  background: var(--teal); color: #fff; font-size: 10px;
+  font-weight: 700; padding: 2px 7px; border-radius: 10px;
+  display: inline-block;
+}
+
+/* Profile Edit */
+.profile-edit-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+.profile-edit-grid .form-group:last-child { grid-column: 1 / -1; }
+
+/* Login gate (shown when not logged in) */
+.dash-login-gate {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 60vh; text-align: center;
+  padding: 40px;
+}
+.dash-login-gate .gate-icon {
+  font-size: 64px; margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+.dash-login-gate h3 {
+  font-family: 'Lora', serif; font-size: 26px; font-weight: 700;
+  color: var(--navy); margin-bottom: 10px;
+}
+.dash-login-gate p { font-size: 14px; color: var(--muted); max-width: 400px; margin-bottom: 24px; }
+.dash-login-gate .btn-login-gate {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: #fff; border: none; padding: 14px 32px; border-radius: 50px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: all 0.3s;
+  box-shadow: 0 6px 20px rgba(45,140,140,0.35);
+}
+.dash-login-gate .btn-login-gate:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(45,140,140,0.45); }
+
+/* Header user chip */
+.header-user-chip {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--teal-light); border-radius: 50px;
+  padding: 5px 14px 5px 6px; cursor: pointer; transition: 0.3s;
+  border: 1.5px solid rgba(45,140,140,0.15);
+}
+.header-user-chip:hover { background: var(--teal); color: #fff; }
+.header-user-chip:hover .huc-name, .header-user-chip:hover .huc-icon { color: #fff; }
+.huc-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--teal); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 13px;
+}
+.huc-name { font-size: 13px; font-weight: 600; color: var(--teal); }
+.btn-login-header {
+  background: var(--teal); color: #fff; border: none;
+  padding: 8px 18px; border-radius: 50px; font-size: 13px;
+  font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: all 0.3s; display: flex; align-items: center; gap: 6px;
+}
+.btn-login-header:hover { background: var(--teal-dark); transform: translateY(-2px); }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — MOBILE HAMBURGER NAV
+══════════════════════════════════════════ */
+.hamburger {
+  display: none; flex-direction: column; justify-content: center;
+  gap: 5px; width: 40px; height: 40px; cursor: pointer;
+  background: none; border: none; padding: 6px; border-radius: 8px;
+  transition: background 0.2s;
+}
+.hamburger:hover { background: var(--teal-light); }
+.hamburger span {
+  display: block; height: 2px; width: 22px;
+  background: var(--navy); border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav drawer */
+.mobile-nav-overlay {
+  display: none; position: fixed; inset: 0; z-index: 99;
+  background: rgba(0,0,0,0.35); backdrop-filter: blur(4px);
+}
+.mobile-nav-overlay.show { display: block; animation: fadeInUp 0.2s ease; }
+.mobile-nav-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 200;
+  width: min(280px, 80vw);
+  background: #fff; box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+  display: flex; flex-direction: column; padding: 0;
+  transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.mobile-nav-drawer.open { transform: translateX(0); }
+.mobile-nav-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px; border-bottom: 1px solid rgba(45,140,140,0.1);
+  background: linear-gradient(135deg, var(--navy), #2d4a5a);
+}
+.mobile-nav-header .logo { color: #fff; font-size: 18px; }
+.mobile-nav-header .logo-box { border-color: rgba(255,255,255,0.4); }
+.mobile-nav-close {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.12); border: none; cursor: pointer;
+  color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center;
+  transition: 0.2s;
+}
+.mobile-nav-close:hover { background: rgba(255,255,255,0.25); }
+.mobile-nav-links {
+  flex: 1; overflow-y: auto; padding: 12px 0;
+}
+.mobile-nav-links a {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 20px; font-size: 15px; font-weight: 500;
+  color: var(--text); text-decoration: none; cursor: pointer;
+  transition: all 0.2s; border-left: 3px solid transparent;
+}
+.mobile-nav-links a:hover, .mobile-nav-links a.active {
+  background: var(--teal-light); color: var(--teal);
+  border-left-color: var(--teal);
+}
+.mobile-nav-links a i { font-size: 20px; width: 24px; }
+.mobile-nav-footer {
+  padding: 16px 20px; border-top: 1px solid rgba(45,140,140,0.1);
+}
+
+/* ── RESPONSIVE BASE — clamp utilities ── */
+.section { padding: clamp(28px, 5vw, 80px) clamp(16px, 5vw, 64px); }
+header { padding: 0 clamp(14px, 4vw, 48px); }
+.hero-content { padding: 0 clamp(20px, 5vw, 64px) clamp(40px, 7vw, 80px); }
+.hero-content h1 { font-size: clamp(26px, 6vw, 52px); }
+.section-head h2 { font-size: clamp(20px, 4vw, 34px); }
+footer { padding: clamp(20px,4vw,32px) clamp(16px,4vw,64px); }
+
+/* ── 900px ── */
+@media(max-width:900px){
+  nav { display: none; }
+  .hamburger { display: flex; }
+  #headerAuthArea .huc-name { display: none; }
+
+  .chat-grid { grid-template-columns: 1fr; gap: 24px; }
+  .tracker-grid { grid-template-columns: 1fr; }
+  .reco-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .spirit-grid { grid-template-columns: 1fr; }
+  .spirit-card.full { grid-column: 1; }
+  .game-grid { grid-template-columns: 1fr; }
+  .quiz-container { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 10px; text-align: center; }
+
+  /* Dashboard */
+  .dash-stats {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 clamp(14px,4vw,24px);
+    margin-top: -32px;
+  }
+  .dash-content { grid-template-columns: 1fr; padding: 0 clamp(14px,4vw,24px) 40px; }
+  .dash-banner { padding: clamp(24px,5vw,40px) clamp(16px,4vw,40px) 70px; }
+  .dash-profile { flex-wrap: wrap; gap: 16px; }
+  .dash-edit-btn { margin-left: 0; }
+  .profile-edit-grid { grid-template-columns: 1fr; }
+  .modal-box { padding: 28px 20px; margin: 16px; }
+}
+
+/* ── 600px / mobile ── */
+@media(max-width:600px){
+  header { height: 56px; }
+  .logo { font-size: 17px; }
+  .logo-box { width: 32px; height: 32px; font-size: 15px; }
+  .btn-login-header { padding: 7px 12px; font-size: 12px; }
+  .btn-login-header span { display: none; }
+
+  .hero-content h1 { font-size: clamp(22px, 8vw, 34px); }
+  .hero-btns { max-width: 100%; }
+  .reco-grid { grid-template-columns: 1fr; }
+  .quiz-container { grid-template-columns: 1fr; }
+  .quiz-categories { gap: 6px; }
+  .quiz-cat-btn { padding: 6px 10px; font-size: 11px; }
+
+  /* Mood emojis smaller on mobile */
+  .mood-emoji i { font-size: 22px; }
+  .mood-emoji span { font-size: 10px; }
+
+  /* Chat */
+  .chat-msgs { height: 220px; }
+  .chat-tags { gap: 6px; }
+  .ctag { font-size: 11px; padding: 5px 10px; }
+
+  /* Dashboard mobile */
+  .dash-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .dash-stat-card { padding: 14px 10px; }
+  .dash-stat-num { font-size: 22px; }
+  .dash-stat-label { font-size: 10px; }
+  .dash-banner { padding: 20px 16px 60px; }
+  .dash-avatar { width: 60px; height: 60px; font-size: 26px; }
+  .dash-user-info h2 { font-size: 18px; }
+  .dash-user-meta { gap: 8px; }
+  .dash-meta-chip { font-size: 11px; padding: 4px 10px; }
+  .dash-edit-btn { font-size: 11px; padding: 7px 12px; }
+  .dash-content { gap: 14px; padding: 0 14px 32px; }
+  .dash-card { padding: 18px 16px; }
+  .dash-card h4 { font-size: 14px; }
+  .emotion-bars { height: 90px; }
+  .mood-week { gap: 4px; }
+  .mday-emoji { font-size: 14px; }
+  .mday-label { font-size: 8px; }
+  .activity-item { padding: 10px; }
+  .activity-info strong { font-size: 12px; }
+  .chat-hist-meta { display: none; }
+  .dash-login-gate h3 { font-size: 20px; }
+
+  /* Quiz mobile */
+  .quiz-score-panel { padding: 16px; }
+  .score-number { font-size: 36px; }
+  .dict-panel { padding: 16px; }
+
+  /* Spiritual mobile */
+  .spirit-card { padding: 18px 16px; }
+  .daily-arab { font-size: 15px; }
+
+  /* Game mobile */
+  .game-card-hd { padding: 14px 16px; }
+  .game-body { padding: 16px; }
+
+  /* Modal mobile - tetap scrollable, bukan bottom sheet */
+  .modal-overlay { padding: 16px; align-items: flex-start; }
+  .modal-box { padding: 24px 18px; border-radius: 20px; margin: auto; }
+  .profile-edit-grid { grid-template-columns: 1fr; }
+  .profile-edit-grid .form-group:last-child { grid-column: 1; }
+}
+
+/* ── 400px / very small ── */
+@media(max-width:400px){
+  .dash-stats { grid-template-columns: repeat(2,1fr); gap: 8px; }
+  .dash-stat-icon { width: 36px; height: 36px; font-size: 18px; }
+  .mood-emojis { gap: 2px; }
+  .quiz-option { padding: 10px 12px; font-size: 13px; }
+  .hero-content h1 { font-size: 22px; }
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+* { -webkit-tap-highlight-color: transparent; }
+button, .ctag, .mood-emoji, nav a, .spirit-tab, .quiz-option, .quiz-cat-btn,
+.mobile-nav-links a { min-height: 40px; touch-action: manipulation; }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo" onclick="showPage('home');return false;">
+    <div class="logo-box"><i class="ph-fill ph-moon-stars" style="font-size:18px;color:var(--navy)"></i></div>
+    Sakina
+  </a>
+  <nav>
+    <a id="nav-home" class="active" onclick="showPage('home');return false;">Home</a>
+    <a id="nav-spiritual" onclick="showPage('spiritual');return false;"><i class="ph ph-moon-stars" style="margin-right:4px"></i>Spiritual</a>
+    <a id="nav-quiz" onclick="showPage('quiz');return false;"><i class="ph ph-brain" style="margin-right:4px"></i>Quiz Kamus</a>
+    <a id="nav-game" onclick="showPage('game');return false;"><i class="ph ph-game-controller" style="margin-right:4px"></i>Mini Game</a>
+    <a id="nav-dashboard" onclick="showPage('dashboard');return false;"><i class="ph ph-user-circle" style="margin-right:4px"></i>Dashboard</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <!-- Login / User chip -->
+    <div id="headerAuthArea">
+      <button class="btn-login-header ripple-container" onclick="openModal();addRipple(event);">
+        <i class="ph ph-sign-in"></i> <span>Masuk</span>
+      </button>
+    </div>
+    <!-- Hamburger -->
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Nav Overlay -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="closeMobileNav()"></div>
+
+<!-- Mobile Nav Drawer -->
+<div class="mobile-nav-drawer" id="mobileNavDrawer">
+  <div class="mobile-nav-header">
+    <div class="logo" style="color:#fff;">
+      <div class="logo-box" style="border-color:rgba(255,255,255,0.4)"><i class="ph-fill ph-moon-stars" style="font-size:16px;color:#fff"></i></div>
+      Sakina
+    </div>
+    <button class="mobile-nav-close" onclick="closeMobileNav()"><i class="ph ph-x"></i></button>
+  </div>
+  <div class="mobile-nav-links">
+    <a id="mnav-home" class="active" onclick="showPage('home');closeMobileNav();return false;">
+      <i class="ph ph-house"></i> Home
+    </a>
+    <a id="mnav-spiritual" onclick="showPage('spiritual');closeMobileNav();return false;">
+      <i class="ph ph-moon-stars"></i> Spiritual
+    </a>
+    <a id="mnav-quiz" onclick="showPage('quiz');closeMobileNav();return false;">
+      <i class="ph ph-brain"></i> Quiz Kamus
+    </a>
+    <a id="mnav-game" onclick="showPage('game');closeMobileNav();return false;">
+      <i class="ph ph-game-controller"></i> Mini Game
+    </a>
+    <a id="mnav-dashboard" onclick="showPage('dashboard');closeMobileNav();return false;">
+      <i class="ph ph-user-circle"></i> Dashboard
+    </a>
+  </div>
+  <div class="mobile-nav-footer" id="mobileNavFooter">
+    <button class="btn-form-primary" onclick="openModal();closeMobileNav();">
+      <i class="ph ph-sign-in"></i> &nbsp;Masuk / Daftar
+    </button>
+  </div>
+</div>
+
+<!-- ════════════════ HOME PAGE ════════════════ -->
+<div id="page-home" class="page active">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">☪ Platform Kesehatan Islami</div>
+      <h1>Temukan <em>Ketenangan</em> dalam Hidup Anda</h1>
+      <div class="hero-ayat">
+        <div class="ayat-arab">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+        <div class="ayat-trans">"Ketahuilah, hanya dengan mengingat Allah hati menjadi <strong>tenteram</strong>." — QS. Ar-Ra'd: 28</div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-hero-primary" onclick="showPage('quiz');addRipple(event);">
+          <i class="ph ph-brain"></i> Mulai Quiz Kamus
+        </button>
+        <button class="btn-hero-secondary" onclick="showPage('spiritual');addRipple(event);">
+          <i class="ph ph-moon-stars"></i> Panduan Spiritual
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT SECTION -->
+  <section class="section chat-section">
+    <div class="chat-grid">
+      <div class="chat-info">
+        <div class="section-head">
+          <div class="stag">💬 AI Konselor</div>
+          <h3>Konsultasi Kesehatan Mental Islami</h3>
+          <p>Bicarakan perasaanmu dengan AI yang memahami nilai-nilai Islam.</p>
+        </div>
+        <ul class="feat-list">
+          <li><span class="ck">✓</span> Berbasis Al-Quran & Hadits</li>
+          <li><span class="ck">✓</span> Privasi terjaga 100%</li>
+          <li><span class="ck">✓</span> Tersedia 24/7</li>
+          <li><span class="ck">✓</span> Rekomendasi dzikir & doa</li>
+        </ul>
+      </div>
+      <div class="chatbox">
+        <div class="chat-hdr">
+          <div class="chat-ava">🌙</div>
+          <div class="chat-hdr-info">
+            <h4>Sakina AI</h4>
+            <span>Konselor Islami</span>
+          </div>
+          <div class="chat-online"><div class="dot"></div><small>Online</small></div>
+        </div>
+        <div class="chat-msgs" id="chatMsgs">
+          <div class="msg bot" style="animation-delay:0.1s">
+            <div class="msg-bbl">Assalamu'alaikum! 🌿 Saya Sakina AI, siap membantu Anda menemukan ketenangan. Apa yang ingin Anda ceritakan hari ini?</div>
+            <div class="msg-time">Baru saja</div>
+          </div>
+        </div>
+        <div class="chat-tags">
+          <span class="ctag" onclick="sendQuickMsg(this)">😟 Saya cemas</span>
+          <span class="ctag" onclick="sendQuickMsg(this)">😢 Saya sedih</span>
+          <span class="ctag" onclick="sendQuickMsg(this)">🤲 Butuh doa</span>
+          <span class="ctag" onclick="sendQuickMsg(this)">💪 Motivasi</span>
+        </div>
+        <div class="chat-inp">
+          <input type="text" placeholder="Ketik pesan..." id="chatInput" onkeypress="if(event.key==='Enter')sendChat()">
+          <button class="send-btn" onclick="sendChat()"><i class="ph ph-paper-plane-tilt"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKER SECTION -->
+  <section class="section">
+    <div class="section-head">
+      <div class="stag">📊 Mood Tracker</div>
+      <h2>Bagaimana Perasaanmu Hari Ini?</h2>
+      <p>Pantau kondisi mentalmu dan dapatkan saran berdasarkan Al-Quran.</p>
+    </div>
+    <div class="tracker-grid">
+      <div class="card">
+        <h4>🎭 Mood Harian</h4>
+        <div class="mood-emojis">
+          <div class="mood-emoji" onclick="selectMood(this, 'Bahagia', '😊')"><i>😊</i><span>Bahagia</span></div>
+          <div class="mood-emoji" onclick="selectMood(this, 'Tenang', '😌')"><i>😌</i><span>Tenang</span></div>
+          <div class="mood-emoji" onclick="selectMood(this, 'Biasa', '😐')"><i>😐</i><span>Biasa</span></div>
+          <div class="mood-emoji" onclick="selectMood(this, 'Cemas', '😟')"><i>😟</i><span>Cemas</span></div>
+          <div class="mood-emoji" onclick="selectMood(this, 'Sedih', '😢')"><i>😢</i><span>Sedih</span></div>
+        </div>
+        <div class="mood-feedback" id="moodFeedback"></div>
+      </div>
+      <div class="card">
+        <h4>🏆 Pencapaian</h4>
+        <div class="badges" id="badgesContainer">
+          <span class="badge default">🌟 Pemula</span>
+          <span class="badge gold">🔥 3 Hari Berturut</span>
+          <span class="badge green">📖 Penghafal</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px;">Terus konsisten untuk mendapat badge baru!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECO SECTION -->
+  <section class="section reco-section">
+    <div class="section-head">
+      <div class="stag">💡 Rekomendasi</div>
+      <h2>Panduan untuk Anda</h2>
+      <p>Saran personal berdasarkan kondisi Anda saat ini.</p>
+    </div>
+    <div class="reco-grid">
+      <div class="reco-card" onclick="this.classList.toggle('animate-pulse')">
+        <div class="reco-icon">🧘</div>
+        <h4>Meditasi Islami</h4>
+        <p>Praktik tafakkur dan muraqabah untuk menenangkan jiwa.</p>
+      </div>
+      <div class="reco-card c2" onclick="this.classList.toggle('animate-pulse')">
+        <div class="reco-icon">📖</div>
+        <h4>Tilawah Al-Quran</h4>
+        <p>Baca dan tadabburi ayat-ayat yang menenangkan hati.</p>
+      </div>
+      <div class="reco-card c3" onclick="this.classList.toggle('animate-pulse')">
+        <div class="reco-icon">🤲</div>
+        <h4>Dzikir & Doa</h4>
+        <p>Wirid harian untuk menjaga kesehatan mental dan spiritual.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════ QUIZ KAMUS PAGE ════════════════ -->
+<div id="page-quiz" class="page">
+  <section class="quiz-section section">
+    <div class="section-head">
+      <div class="stag">📚 Quiz Kamus Islami</div>
+      <h2>Uji Pengetahuan Islammu</h2>
+      <p>Soal diambil secara acak dari kamus istilah Islam. Setiap sesi berbeda!</p>
+    </div>
+
+    <!-- Category Selector -->
+    <div class="quiz-categories">
+      <button class="quiz-cat-btn active" onclick="selectQuizCategory('all', this)">🎯 Semua</button>
+      <button class="quiz-cat-btn" onclick="selectQuizCategory('quran', this)">📖 Al-Quran</button>
+      <button class="quiz-cat-btn" onclick="selectQuizCategory('hadits', this)">📜 Hadits</button>
+      <button class="quiz-cat-btn" onclick="selectQuizCategory('fiqh', this)">⚖️ Fiqh</button>
+      <button class="quiz-cat-btn" onclick="selectQuizCategory('akhlaq', this)">💎 Akhlaq</button>
+      <button class="quiz-cat-btn" onclick="selectQuizCategory('tazkiyah', this)">🌿 Tazkiyah</button>
+    </div>
+
+    <div class="quiz-container">
+      <!-- Main Quiz Area -->
+      <div class="quiz-main" id="quizMain">
+        <!-- Progress -->
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+          <span class="quiz-progress-text" id="quizProgressText">0/10</span>
+        </div>
+
+        <!-- Question Area -->
+        <div id="quizQuestionArea">
+          <div class="quiz-category-badge" id="quizCatBadge">📖 Al-Quran</div>
+          <div class="quiz-question" id="quizQuestion">Tekan "Mulai Quiz" untuk memulai!</div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuestion()">Soal Berikutnya →</button>
+        </div>
+
+        <!-- Result Area -->
+        <div class="quiz-result-modal" id="quizResultModal">
+          <div class="quiz-result-icon" id="quizResultIcon">🏆</div>
+          <div class="quiz-result-title" id="quizResultTitle">Luar Biasa!</div>
+          <div class="quiz-result-score-big" id="quizResultScoreBig">0/10</div>
+          <div class="quiz-result-subtitle" id="quizResultSubtitle">Kamu memiliki pemahaman yang baik tentang Islam!</div>
+          <button class="quiz-restart-btn" onclick="startQuiz()">🔄 Main Lagi</button>
+        </div>
+
+        <!-- Start Button -->
+        <div id="quizStartArea" style="text-align:center;padding:40px 0;">
+          <div style="font-size:64px;margin-bottom:16px;animation:float 3s ease-in-out infinite;">📚</div>
+          <p style="color:rgba(255,255,255,0.7);margin-bottom:20px;">Pilih kategori dan tekan mulai!</p>
+          <button class="quiz-restart-btn" onclick="startQuiz()">🚀 Mulai Quiz</button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="quiz-sidebar">
+        <!-- Score Panel -->
+        <div class="quiz-score-panel">
+          <h4>📊 Skor Anda</h4>
+          <div class="score-display">
+            <div class="score-number" id="quizScoreNum">0</div>
+            <div class="score-label">Poin</div>
+          </div>
+          <div class="score-stats">
+            <div class="score-stat correct-stat">
+              <div class="score-stat-num" id="statCorrect">0</div>
+              <div class="score-stat-label">Benar</div>
+            </div>
+            <div class="score-stat wrong-stat">
+              <div class="score-stat-num" id="statWrong">0</div>
+              <div class="score-stat-label">Salah</div>
+            </div>
+            <div class="score-stat streak-stat">
+              <div class="score-stat-num" id="statStreak">0</div>
+              <div class="score-stat-label">Streak</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dictionary Panel -->
+        <div class="dict-panel">
+          <h4>📖 Kamus Terkini</h4>
+          <div id="dictWords">
+            <p style="color:rgba(255,255,255,0.5);font-size:13px;">Mulai quiz untuk melihat kosa kata baru!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════ SPIRITUAL PAGE ════════════════ -->
+<div id="page-spiritual" class="page">
+  <div class="spiritual-page">
+    <section class="section">
+      <div class="section-head">
+        <div class="stag">🌙 Spiritual Care</div>
+        <h2>Panduan Spiritual Harian</h2>
+        <p>Perkuat hubunganmu dengan Allah melalui amalan harian.</p>
+      </div>
+      <div class="spirit-grid">
+        <div class="spirit-card full">
+          <div class="spirit-card-hd">
+            <div class="spirit-icon">📖</div>
+            <div><h4>Dzikir & Doa Harian</h4><p>Wirid pagi dan petang</p></div>
+          </div>
+          <div class="spirit-tabs">
+            <button class="spirit-tab active" onclick="switchSpirit('pagi',this)">🌅 Pagi</button>
+            <button class="spirit-tab" onclick="switchSpirit('petang',this)">🌆 Petang</button>
+            <button class="spirit-tab" onclick="switchSpirit('tidur',this)">🌙 Tidur</button>
+          </div>
+          <div class="daily-box" id="dailyBox">
+            <div class="daily-arab">بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</div>
+            <div class="daily-text">"Dengan menyebut nama Allah yang tidak ada sesuatu pun di bumi dan di langit yang dapat membahayakan bersama nama-Nya, dan Dia Maha Mendengar lagi Maha Mengetahui."</div>
+            <div class="daily-src">HR. Abu Dawud & Tirmidzi — Dibaca 3x</div>
+          </div>
+          <div class="spirit-nav">
+            <button class="spirit-btn" onclick="prevDzikir()">← Sebelumnya</button>
+            <span class="spirit-counter" id="spiritCounter">1 / 5</span>
+            <button class="spirit-btn" onclick="nextDzikir()">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <div class="spirit-card">
+          <div class="spirit-card-hd">
+            <div class="spirit-icon">⏰</div>
+            <div><h4>Pengingat Sholat</h4></div>
+          </div>
+          <div class="reminder-list">
+            <div class="reminder-item">
+              <span class="reminder-time">04:30</span>
+              <span class="reminder-label">Subuh</span>
+              <button class="rtoggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="reminder-item">
+              <span class="reminder-time">12:00</span>
+              <span class="reminder-label">Dzuhur</span>
+              <button class="rtoggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="reminder-item">
+              <span class="reminder-time">15:15</span>
+              <span class="reminder-label">Ashar</span>
+              <button class="rtoggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="reminder-item">
+              <span class="reminder-time">18:00</span>
+              <span class="reminder-label">Maghrib</span>
+              <button class="rtoggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="reminder-item">
+              <span class="reminder-time">19:15</span>
+              <span class="reminder-label">Isya</span>
+              <button class="rtoggle" onclick="this.classList.toggle('on')"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="spirit-card">
+          <div class="spirit-card-hd">
+            <div class="spirit-icon">🧮</div>
+            <div><h4>Tasbih Digital</h4></div>
+          </div>
+          <div style="text-align:center;padding:20px 0;">
+            <div id="tasbihCount" style="font-size:56px;font-weight:700;color:#7ee8c8;margin-bottom:10px;transition:0.3s;">0</div>
+            <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:16px;">Target: 33x</p>
+            <button onclick="incrementTasbih()" style="width:80px;height:80px;border-radius:50%;background:rgba(126,232,200,0.15);border:2px solid #7ee8c8;color:#7ee8c8;font-size:24px;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;">
+              <i class="ph ph-plus"></i>
+            </button>
+            <br>
+            <button onclick="resetTasbih()" style="margin-top:12px;background:none;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.5);padding:6px 14px;border-radius:20px;font-size:11px;cursor:pointer;">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ════════════════ GAME PAGE ════════════════ -->
+<div id="page-game" class="page">
+  <div class="game-page">
+    <section class="section">
+      <div class="section-head">
+        <div class="stag">🎮 Mini Games</div>
+        <h2>Belajar Sambil Bermain</h2>
+        <p>Asah pengetahuan Islam dengan cara yang menyenangkan.</p>
+      </div>
+      <div class="game-grid">
+        <div class="game-card">
+          <div class="game-card-hd teal">
+            <div class="game-icon">🔤</div>
+            <div><h4>Tebak Arti Kata</h4><p>Tebak arti istilah Islam</p></div>
+          </div>
+          <div class="game-body">
+            <div id="wordGameArea">
+              <div style="text-align:center;padding:20px;">
+                <div style="font-size:28px;font-weight:700;color:var(--navy);margin-bottom:8px;" id="wordGameWord">—</div>
+                <div style="font-size:13px;color:var(--muted);margin-bottom:16px;" id="wordGameHint">Tekan mulai untuk bermain</div>
+                <div id="wordGameOpts"></div>
+                <button onclick="startWordGame()" style="margin-top:12px;background:var(--teal);color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:0.3s;">Mulai</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-card-hd navy">
+            <div class="game-icon">✍️</div>
+            <div><h4>Lengkapi Ayat</h4><p>Isi kata yang hilang</p></div>
+          </div>
+          <div class="game-body">
+            <div id="ayatGameArea">
+              <div style="background:linear-gradient(135deg,var(--navy),#2d4a5a);border-radius:12px;padding:18px;margin-bottom:14px;text-align:center;">
+                <div style="font-size:18px;color:rgba(255,255,255,.95);direction:rtl;line-height:1.9;font-family:'Times New Roman',serif;" id="ayatGameText">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ ____</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <input type="text" id="ayatInput" placeholder="Ketik jawaban..." style="flex:1;border:1.5px solid #e0ecec;border-radius:10px;padding:10px 14px;font-size:13px;outline:none;font-family:'DM Sans',sans-serif;">
+                <button onclick="checkAyat()" style="background:var(--teal);color:#fff;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;">Cek</button>
+              </div>
+              <div id="ayatFeedback" style="margin-top:10px;padding:10px;border-radius:8px;display:none;font-size:13px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ════════════════ AUTH MODAL ════════════════ -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()"><i class="ph ph-x"></i></button>
+    <div class="modal-logo">
+      <div class="logo-icon">🌙</div>
+      <h3>Selamat Datang di Sakina</h3>
+      <p>Platform Kesehatan Mental Islami</p>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchAuthTab('login',this)">Masuk</button>
+      <button class="modal-tab" onclick="switchAuthTab('register',this)">Daftar</button>
+    </div>
+
+    <!-- Login Form -->
+    <div class="modal-form active" id="formLogin">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="nama@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Kata sandi">
+      </div>
+      <button class="btn-form-primary" onclick="doLogin()">Masuk ke Akun</button>
+      <div class="form-divider">atau coba demo</div>
+      <button class="btn-form-primary" style="background:linear-gradient(135deg,#203a43,#2d8c8c);" onclick="doDemo()">
+        🚀 Demo Tanpa Daftar
+      </button>
+    </div>
+
+    <!-- Register Form -->
+    <div class="modal-form" id="formRegister">
+      <div class="profile-edit-grid">
+        <div class="form-group">
+          <label>Nama Depan</label>
+          <input type="text" id="regFirst" placeholder="Ahmad">
+        </div>
+        <div class="form-group">
+          <label>Nama Belakang</label>
+          <input type="text" id="regLast" placeholder="Fauzi">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="nama@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPass" placeholder="Min. 6 karakter">
+      </div>
+      <div class="form-group" style="grid-column:1/-1">
+        <label>Kota</label>
+        <input type="text" id="regCity" placeholder="Jakarta">
+      </div>
+      <button class="btn-form-primary" onclick="doRegister()">Buat Akun</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ DASHBOARD PAGE ════════════════ -->
+<div id="page-dashboard" class="page">
+
+  <!-- Login Gate (shown when not logged in) -->
+  <div class="dash-login-gate" id="dashLoginGate">
+    <div class="gate-icon">🔐</div>
+    <h3>Login untuk Melihat Dashboard</h3>
+    <p>Masuk atau daftar untuk menyimpan data emosi, riwayat konsultasi, dan pencapaian spiritualmu.</p>
+    <button class="btn-login-gate ripple-container" onclick="openModal();addRipple(event);">
+      <i class="ph ph-sign-in"></i> &nbsp;Masuk / Daftar
+    </button>
+  </div>
+
+  <!-- Dashboard Content (shown when logged in) -->
+  <div class="dashboard-page" id="dashContent" style="display:none;">
+
+    <!-- Profile Banner -->
+    <div class="dash-banner">
+      <div class="dash-banner-particles" id="dashParticles"></div>
+      <div class="dash-profile">
+        <div class="dash-avatar" onclick="openEditProfile()">
+          <span id="dashAvatarEmoji">🧕</span>
+          <div class="dash-avatar-edit"><i class="ph ph-camera"></i></div>
+        </div>
+        <div class="dash-user-info">
+          <h2 id="dashUserName">Ahmad Fauzi</h2>
+          <p id="dashUserEmail">ahmad@email.com</p>
+          <div class="dash-user-meta">
+            <span class="dash-meta-chip"><i class="ph ph-map-pin"></i> <span id="dashUserCity">Jakarta</span></span>
+            <span class="dash-meta-chip"><i class="ph ph-calendar-check"></i> Bergabung Mei 2026</span>
+            <span class="dash-meta-chip"><i class="ph ph-star"></i> Level Mutawasith</span>
+          </div>
+        </div>
+        <button class="dash-edit-btn" onclick="openEditProfile()">
+          <i class="ph ph-pencil-simple"></i> Edit Profil
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="dash-stats">
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon teal">📊</div>
+        <div class="dash-stat-num" id="dstatDays">12</div>
+        <div class="dash-stat-label">Hari Aktif</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon green">✅</div>
+        <div class="dash-stat-num" id="dstatQuiz">87</div>
+        <div class="dash-stat-label">Quiz Selesai</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon gold">🔥</div>
+        <div class="dash-stat-num" id="dstatStreak">5</div>
+        <div class="dash-stat-label">Streak Harian</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon blue">💬</div>
+        <div class="dash-stat-num" id="dstatChat">23</div>
+        <div class="dash-stat-label">Sesi Konsultasi</div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="dash-content">
+
+      <!-- Statistik Emosi -->
+      <div class="dash-card">
+        <h4>😊 Statistik Emosi <small>7 Hari Terakhir</small></h4>
+        <div class="emotion-bars" id="emotionBarsChart"></div>
+        <div class="emotion-legend" id="emotionLegend"></div>
+      </div>
+
+      <!-- Mood Mingguan -->
+      <div class="dash-card">
+        <h4>🗓️ Mood Minggu Ini</h4>
+        <div class="mood-week" id="moodWeekRow"></div>
+        <div style="background:var(--teal-light);border-radius:12px;padding:14px;margin-top:4px;">
+          <div style="font-size:12px;color:var(--teal);font-weight:600;margin-bottom:4px;">💡 Insight Emosi</div>
+          <div style="font-size:13px;color:#4a6060;line-height:1.6;" id="moodInsight">
+            Secara keseluruhan minggu ini kamu cenderung tenang dan bahagia. Pertahankan rutinitas dzikir harianmu! 🌿
+          </div>
+        </div>
+      </div>
+
+      <!-- Riwayat Aktivitas -->
+      <div class="dash-card">
+        <h4>📋 Riwayat Aktivitas <small>Terbaru</small></h4>
+        <div class="activity-list" id="activityList"></div>
+      </div>
+
+      <!-- Riwayat Konsultasi Chatbot -->
+      <div class="dash-card">
+        <h4>💬 Riwayat Konsultasi <small>Chatbot</small></h4>
+        <div class="chat-history-list" id="chatHistoryList"></div>
+        <button onclick="showPage('home')" style="width:100%;margin-top:14px;background:var(--teal-light);color:var(--teal);border:none;padding:10px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:0.3s;" onmouseover="this.style.background='var(--teal)';this.style.color='#fff'" onmouseout="this.style.background='var(--teal-light)';this.style.color='var(--teal)'">
+          + Mulai Konsultasi Baru
+        </button>
+      </div>
+
+      <!-- Edit Profil -->
+      <div class="dash-card full" id="editProfileCard" style="display:none;">
+        <h4>✏️ Edit Profil</h4>
+        <div class="profile-edit-grid">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="editName" placeholder="Nama kamu">
+          </div>
+          <div class="form-group">
+            <label>Kota</label>
+            <input type="text" id="editCity" placeholder="Jakarta">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="editEmail" placeholder="email@contoh.com">
+          </div>
+          <div class="form-group">
+            <label>Nomor HP (opsional)</label>
+            <input type="tel" id="editPhone" placeholder="+62...">
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label>Bio Singkat</label>
+            <input type="text" id="editBio" placeholder="Hamba Allah yang sedang belajar...">
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:4px;">
+          <button onclick="saveProfile()" style="flex:1;background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:#fff;border:none;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:0.3s;">
+            💾 Simpan Profil
+          </button>
+          <button onclick="cancelEditProfile()" style="padding:12px 20px;background:var(--teal-light);color:var(--teal);border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:0.3s;">
+            Batal
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Sakina</span>
+  <span>Platform Kesehatan Mental Islami © 2026</span>
+  <a href="#">Tentang Kami</a>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════
+// PAGE NAVIGATION
+// ═══════════════════════════════════════════
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll('.mobile-nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const navEl = document.getElementById('nav-' + page);
+  if(navEl) navEl.classList.add('active');
+  const mnavEl = document.getElementById('mnav-' + page);
+  if(mnavEl) mnavEl.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+
+  // Dashboard: check login state
+  if(page === 'dashboard') {
+    if(currentUser) {
+      document.getElementById('dashLoginGate').style.display = 'none';
+      document.getElementById('dashContent').style.display = 'block';
+      renderDashboard();
+    } else {
+      document.getElementById('dashLoginGate').style.display = 'flex';
+      document.getElementById('dashContent').style.display = 'none';
+    }
+  }
+}
+
+// ═══════════════════════════════════════════
+// MOBILE NAV
+// ═══════════════════════════════════════════
+function toggleMobileNav() {
+  const drawer = document.getElementById('mobileNavDrawer');
+  const overlay = document.getElementById('mobileNavOverlay');
+  const btn = document.getElementById('hamburgerBtn');
+  const isOpen = drawer.classList.contains('open');
+  if(isOpen) {
+    closeMobileNav();
+  } else {
+    drawer.classList.add('open');
+    overlay.classList.add('show');
+    btn.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeMobileNav() {
+  document.getElementById('mobileNavDrawer').classList.remove('open');
+  document.getElementById('mobileNavOverlay').classList.remove('show');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+
+// ═══════════════════════════════════════════
+// RIPPLE EFFECT
+// ═══════════════════════════════════════════
+function addRipple(e) {
+  const btn = e.currentTarget;
+  const ripple = document.createElement('span');
+  ripple.classList.add('ripple-effect');
+  const rect = btn.getBoundingClientRect();
+  ripple.style.left = (e.clientX - rect.left) + 'px';
+  ripple.style.top = (e.clientY - rect.top) + 'px';
+  ripple.style.width = ripple.style.height = Math.max(rect.width, rect.height) + 'px';
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+}
+
+// ═══════════════════════════════════════════
+// CONFETTI EFFECT
+// ═══════════════════════════════════════════
+function launchConfetti() {
+  const colors = ['#7ee8c8','#4cce6e','#f6a623','#2d8c8c','#ff6b6b','#ffd93d'];
+  for(let i = 0; i < 50; i++) {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti-piece');
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+    confetti.style.width = (6 + Math.random() * 8) + 'px';
+    confetti.style.height = (6 + Math.random() * 8) + 'px';
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 4000);
+  }
+}
+
+// ═══════════════════════════════════════════
+// HERO PARTICLES
+// ═══════════════════════════════════════════
+(function createParticles() {
+  const container = document.getElementById('heroParticles');
+  for(let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.classList.add('hero-particle');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = Math.random() * 100 + '%';
+    p.style.animationDelay = Math.random() * 4 + 's';
+    p.style.animationDuration = (3 + Math.random() * 3) + 's';
+    p.style.width = (2 + Math.random() * 4) + 'px';
+    p.style.height = p.style.width;
+    container.appendChild(p);
+  }
+})();
+
+// ═══════════════════════════════════════════
+// ISLAMIC DICTIONARY DATABASE (KAMUS)
+// ═══════════════════════════════════════════
+const islamicDictionary = {
+  quran: [
+    { word: "تَقْوَى", latin: "Taqwa", meaning: "Kesadaran dan ketakutan kepada Allah", category: "quran", detail: "Sifat utama yang ditekankan dalam Al-Quran untuk menjaga diri dari murka Allah." },
+    { word: "تَوْبَة", latin: "Taubah", meaning: "Kembali kepada Allah dengan penyesalan", category: "quran", detail: "Pintu taubat selalu terbuka selama nyawa belum sampai di tenggorokan." },
+    { word: "تَدَبُّر", latin: "Tadabbur", meaning: "Merenungkan makna Al-Quran", category: "quran", detail: "Allah memerintahkan manusia untuk mentadabburi Al-Quran agar mendapat hikmah." },
+    { word: "هِدَايَة", latin: "Hidayah", meaning: "Petunjuk dari Allah", category: "quran", detail: "Hidayah adalah cahaya yang Allah berikan kepada siapa yang dikehendaki-Nya." },
+    { word: "رَحْمَة", latin: "Rahmah", meaning: "Kasih sayang Allah", category: "quran", detail: "Rahmat Allah meliputi segala sesuatu di langit dan bumi." },
+    { word: "صَبْر", latin: "Sabr", meaning: "Kesabaran dalam menghadapi ujian", category: "quran", detail: "Allah bersama orang-orang yang sabar. (QS. Al-Baqarah: 153)" },
+    { word: "شُكْر", latin: "Syukr", meaning: "Bersyukur atas nikmat Allah", category: "quran", detail: "Jika kamu bersyukur, niscaya Aku akan menambah nikmat kepadamu." },
+    { word: "تَوَكُّل", latin: "Tawakkul", meaning: "Berserah diri kepada Allah", category: "quran", detail: "Menyerahkan segala urusan kepada Allah setelah berusaha maksimal." },
+    { word: "إِحْسَان", latin: "Ihsan", meaning: "Berbuat baik / beribadah seolah melihat Allah", category: "quran", detail: "Derajat tertinggi dalam beragama, melebihi Islam dan Iman." },
+    { word: "خُشُوع", latin: "Khusyu'", meaning: "Kekhusyukan dalam ibadah", category: "quran", detail: "Merendahkan hati dan fokus penuh kepada Allah saat beribadah." },
+  ],
+  hadits: [
+    { word: "صَحِيح", latin: "Shahih", meaning: "Hadits yang valid/autentik", category: "hadits", detail: "Hadits dengan sanad bersambung, perawi adil & dhabit, tanpa syudzudz & illat." },
+    { word: "سُنَّة", latin: "Sunnah", meaning: "Perkataan, perbuatan, atau ketetapan Nabi ﷺ", category: "hadits", detail: "Sumber hukum Islam kedua setelah Al-Quran." },
+    { word: "إِسْنَاد", latin: "Isnad", meaning: "Rantai periwayatan hadits", category: "hadits", detail: "Sanad adalah bagian penting dalam menilai kualitas suatu hadits." },
+    { word: "مُتَوَاتِر", latin: "Mutawatir", meaning: "Hadits yang diriwayatkan banyak perawi", category: "hadits", detail: "Hadits yang mustahil para perawinya bersepakat untuk berdusta." },
+    { word: "حَسَن", latin: "Hasan", meaning: "Hadits dengan kualitas baik", category: "hadits", detail: "Hadits yang perawinya kurang kuat hafalannya dibanding shahih." },
+    { word: "ضَعِيف", latin: "Dha'if", meaning: "Hadits lemah", category: "hadits", detail: "Hadits yang tidak memenuhi syarat shahih atau hasan." },
+    { word: "رِوَايَة", latin: "Riwayah", meaning: "Periwayatan/transmisi hadits", category: "hadits", detail: "Proses penyampaian hadits dari satu perawi ke perawi lainnya." },
+    { word: "مَتْن", latin: "Matan", meaning: "Isi/teks hadits", category: "hadits", detail: "Bagian hadits yang berisi perkataan atau perbuatan yang diriwayatkan." },
+  ],
+  fiqh: [
+    { word: "طَهَارَة", latin: "Thaharah", meaning: "Bersuci/kebersihan", category: "fiqh", detail: "Syarat sahnya sholat, meliputi wudhu, mandi wajib, dan tayamum." },
+    { word: "وُضُوء", latin: "Wudhu", meaning: "Berwudhu sebelum sholat", category: "fiqh", detail: "Membasuh anggota tubuh tertentu dengan air sebagai syarat sholat." },
+    { word: "زَكَاة", latin: "Zakat", meaning: "Membersihkan harta dengan memberi sebagian", category: "fiqh", detail: "Rukun Islam ketiga, wajib bagi yang hartanya mencapai nisab." },
+    { word: "صِيَام", latin: "Shiyam", meaning: "Puasa/menahan diri dari makan dan minum", category: "fiqh", detail: "Menahan diri dari hal yang membatalkan dari fajar hingga maghrib." },
+    { word: "حَجّ", latin: "Hajj", meaning: "Ibadah haji ke Baitullah", category: "fiqh", detail: "Rukun Islam kelima, wajib sekali seumur hidup bagi yang mampu." },
+    { word: "نِيَّة", latin: "Niyyah", meaning: "Niat dalam hati", category: "fiqh", detail: "Syarat utama diterimanya setiap amal ibadah." },
+    { word: "فَرْض", latin: "Fardh", meaning: "Kewajiban dalam Islam", category: "fiqh", detail: "Hukum yang wajib dikerjakan, berdosa jika ditinggalkan." },
+    { word: "حَلاَل", latin: "Halal", meaning: "Yang diperbolehkan dalam Islam", category: "fiqh", detail: "Segala sesuatu yang diizinkan untuk dikonsumsi atau dilakukan." },
+  ],
+  akhlaq: [
+    { word: "صِدْق", latin: "Shidq", meaning: "Kejujuran", category: "akhlaq", detail: "Sifat utama mukmin, lawan dari dusta (kidzb)." },
+    { word: "أَمَانَة", latin: "Amanah", meaning: "Dapat dipercaya", category: "akhlaq", detail: "Menjaga kepercayaan yang diberikan orang lain atau Allah." },
+    { word: "تَوَاضُع", latin: "Tawadhu'", meaning: "Kerendahan hati", category: "akhlaq", detail: "Tidak sombong dan menghargai orang lain tanpa memandang status." },
+    { word: "حِلْم", latin: "Hilm", meaning: "Kelembutan/kesantunan", category: "akhlaq", detail: "Mampu menahan amarah dan bersikap lembut dalam menghadapi orang." },
+    { word: "عَفْو", latin: "'Afwu", meaning: "Memaafkan", category: "akhlaq", detail: "Melepaskan hak untuk membalas kesalahan orang lain." },
+    { word: "سَخَاء", latin: "Sakha'", meaning: "Kedermawanan", category: "akhlaq", detail: "Memberi dengan ikhlas tanpa mengharap balasan dari manusia." },
+    { word: "حَيَاء", latin: "Haya'", meaning: "Rasa malu (positif)", category: "akhlaq", detail: "Cabang dari iman, menghindarkan dari perbuatan buruk." },
+    { word: "إِخْلاَص", latin: "Ikhlas", meaning: "Kemurnian niat hanya untuk Allah", category: "akhlaq", detail: "Beramal semata-mata karena Allah, bukan karena pujian manusia." },
+  ],
+  tazkiyah: [
+    { word: "مُحَاسَبَة", latin: "Muhasabah", meaning: "Introspeksi diri", category: "tazkiyah", detail: "Mengevaluasi diri sendiri sebelum dihisab di akhirat." },
+    { word: "مُرَاقَبَة", latin: "Muraqabah", meaning: "Kesadaran bahwa Allah selalu mengawasi", category: "tazkiyah", detail: "Merasa diawasi Allah dalam setiap perbuatan dan pikiran." },
+    { word: "ذِكْر", latin: "Dzikir", meaning: "Mengingat Allah", category: "tazkiyah", detail: "Menyebut dan mengingat Allah dalam setiap keadaan." },
+    { word: "تَفَكُّر", latin: "Tafakkur", meaning: "Merenung/kontemplasi", category: "tazkiyah", detail: "Merenungkan ciptaan Allah dan tanda-tanda kebesaran-Nya." },
+    { word: "رِضَا", latin: "Ridha", meaning: "Kerelaan menerima ketetapan Allah", category: "tazkiyah", detail: "Menerima dengan lapang dada semua takdir baik dan buruk." },
+    { word: "زُهْد", latin: "Zuhud", meaning: "Tidak terikat pada dunia", category: "tazkiyah", detail: "Mengurangi kecintaan berlebihan terhadap harta dan kemewahan dunia." },
+    { word: "رَجَاء", latin: "Raja'", meaning: "Harapan kepada Allah", category: "tazkiyah", detail: "Berharap rahmat dan ampunan Allah tanpa putus asa." },
+    { word: "خَوْف", latin: "Khauf", meaning: "Takut kepada Allah", category: "tazkiyah", detail: "Rasa takut yang mendorong untuk menjauhi larangan-Nya." },
+  ]
+};
+
+// ═══════════════════════════════════════════
+// QUIZ ENGINE
+// ═══════════════════════════════════════════
+let quizState = {
+  currentCategory: 'all',
+  questions: [],
+  currentIndex: 0,
+  score: 0,
+  correct: 0,
+  wrong: 0,
+  streak: 0,
+  maxStreak: 0,
+  totalQuestions: 10,
+  answered: false,
+  learnedWords: []
+};
+
+function selectQuizCategory(cat, btn) {
+  quizState.currentCategory = cat;
+  document.querySelectorAll('.quiz-cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  btn.style.animation = 'bounceIn 0.3s ease';
+  setTimeout(() => btn.style.animation = '', 300);
+}
+
+function getWordsForCategory(cat) {
+  if (cat === 'all') {
+    return [...islamicDictionary.quran, ...islamicDictionary.hadits, ...islamicDictionary.fiqh, ...islamicDictionary.akhlaq, ...islamicDictionary.tazkiyah];
+  }
+  return islamicDictionary[cat] || [];
+}
+
+function shuffleArray(arr) {
+  const shuffled = [...arr];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+function generateQuestions() {
+  const words = getWordsForCategory(quizState.currentCategory);
+  const allWords = [...islamicDictionary.quran, ...islamicDictionary.hadits, ...islamicDictionary.fiqh, ...islamicDictionary.akhlaq, ...islamicDictionary.tazkiyah];
+  const shuffled = shuffleArray(words);
+  const selected = shuffled.slice(0, quizState.totalQuestions);
+
+  const questionTypes = ['meaning', 'word', 'category', 'latin'];
+
+  return selected.map(word => {
+    const type = questionTypes[Math.floor(Math.random() * questionTypes.length)];
+    let question, options, correctAnswer;
+
+    switch(type) {
+      case 'meaning':
+        question = `Apa arti dari "${word.latin}" (${word.word})?`;
+        correctAnswer = word.meaning;
+        options = [word.meaning];
+        const otherWords = allWords.filter(w => w.latin !== word.latin);
+        const shuffledOthers = shuffleArray(otherWords);
+        for(let i = 0; options.length < 4 && i < shuffledOthers.length; i++) {
+          if(!options.includes(shuffledOthers[i].meaning)) options.push(shuffledOthers[i].meaning);
+        }
+        break;
+      case 'word':
+        question = `Istilah apa yang berarti "${word.meaning}"?`;
+        correctAnswer = word.latin;
+        options = [word.latin];
+        const otherW2 = allWords.filter(w => w.latin !== word.latin);
+        const shuffledO2 = shuffleArray(otherW2);
+        for(let i = 0; options.length < 4 && i < shuffledO2.length; i++) {
+          if(!options.includes(shuffledO2[i].latin)) options.push(shuffledO2[i].latin);
+        }
+        break;
+      case 'category':
+        const catNames = {quran:'Al-Quran',hadits:'Hadits',fiqh:'Fiqh',akhlaq:'Akhlaq',tazkiyah:'Tazkiyah'};
+        question = `"${word.latin}" termasuk dalam kategori apa?`;
+        correctAnswer = catNames[word.category];
+        options = Object.values(catNames);
+        break;
+      case 'latin':
+        question = `Apa transliterasi Latin dari "${word.word}"?`;
+        correctAnswer = word.latin;
+        options = [word.latin];
+        const otherW3 = allWords.filter(w => w.latin !== word.latin);
+        const shuffledO3 = shuffleArray(otherW3);
+        for(let i = 0; options.length < 4 && i < shuffledO3.length; i++) {
+          if(!options.includes(shuffledO3[i].latin)) options.push(shuffledO3[i].latin);
+        }
+        break;
+    }
+
+    return {
+      question, options: shuffleArray(options), correctAnswer, word, type
+    };
+  });
+}
+
+function startQuiz() {
+  quizState.questions = generateQuestions();
+  quizState.currentIndex = 0;
+  quizState.score = 0;
+  quizState.correct = 0;
+  quizState.wrong = 0;
+  quizState.streak = 0;
+  quizState.maxStreak = 0;
+  quizState.learnedWords = [];
+
+  document.getElementById('quizStartArea').style.display = 'none';
+  document.getElementById('quizResultModal').classList.remove('show');
+  document.getElementById('quizQuestionArea').style.display = 'block';
+
+  updateScoreDisplay();
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = quizState.questions[quizState.currentIndex];
+  quizState.answered = false;
+
+  // Update progress
+  const progress = ((quizState.currentIndex) / quizState.totalQuestions) * 100;
+  document.getElementById('quizProgressFill').style.width = progress + '%';
+  document.getElementById('quizProgressText').textContent = `${quizState.currentIndex + 1}/${quizState.totalQuestions}`;
+
+  // Category badge
+  const catEmojis = {quran:'📖',hadits:'📜',fiqh:'⚖️',akhlaq:'💎',tazkiyah:'🌿'};
+  const catNames = {quran:'Al-Quran',hadits:'Hadits',fiqh:'Fiqh',akhlaq:'Akhlaq',tazkiyah:'Tazkiyah'};
+  document.getElementById('quizCatBadge').innerHTML = `${catEmojis[q.word.category] || '📚'} ${catNames[q.word.category] || 'Umum'}`;
+
+  // Question
+  document.getElementById('quizQuestion').textContent = q.question;
+  document.getElementById('quizQuestion').style.animation = 'fadeInUp 0.4s ease';
+
+  // Options
+  const optContainer = document.getElementById('quizOptions');
+  optContainer.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.innerHTML = `<span class="quiz-option-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.style.animationDelay = (i * 0.1) + 's';
+    btn.style.animation = 'slideInRight 0.4s ease ' + (i * 0.1) + 's both';
+    btn.onclick = () => selectAnswer(opt, btn);
+    optContainer.appendChild(btn);
+  });
+
+  // Hide feedback & next
+  document.getElementById('quizFeedback').classList.remove('show');
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizNextBtn').classList.remove('show');
+}
+
+function selectAnswer(answer, btn) {
+  if(quizState.answered) return;
+  quizState.answered = true;
+
+  const q = quizState.questions[quizState.currentIndex];
+  const isCorrect = answer === q.correctAnswer;
+
+  // Disable all options
+  document.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.classList.add('disabled');
+    if(opt.querySelector('span:last-child').textContent === q.correctAnswer) {
+      opt.classList.add('correct');
+    }
+  });
+
+  if(isCorrect) {
+    btn.classList.add('correct');
+    quizState.correct++;
+    quizState.streak++;
+    quizState.score += 10 + (quizState.streak * 2);
+    if(quizState.streak > quizState.maxStreak) quizState.maxStreak = quizState.streak;
+
+    document.getElementById('quizFeedback').className = 'quiz-feedback correct show';
+    document.getElementById('quizFeedback').innerHTML = `
+      <div class="feedback-title">✅ Benar! Masya Allah!</div>
+      <div class="feedback-explain">${q.word.detail}</div>
+    `;
+  } else {
+    btn.classList.add('wrong');
+    quizState.wrong++;
+    quizState.streak = 0;
+
+    document.getElementById('quizFeedback').className = 'quiz-feedback wrong show';
+    document.getElementById('quizFeedback').innerHTML = `
+      <div class="feedback-title">❌ Kurang tepat</div>
+      <div class="feedback-explain">Jawaban yang benar: <strong>${q.correctAnswer}</strong><br>${q.word.detail}</div>
+    `;
+  }
+
+  // Add to learned words
+  quizState.learnedWords.push(q.word);
+  updateDictPanel();
+  updateScoreDisplay();
+
+  // Show next button
+  document.getElementById('quizNextBtn').classList.add('show');
+}
+
+function nextQuestion() {
+  quizState.currentIndex++;
+  if(quizState.currentIndex >= quizState.totalQuestions) {
+    showResults();
+  } else {
+    showQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quizQuestionArea').style.display = 'none';
+  document.getElementById('quizResultModal').classList.add('show');
+
+  const percentage = (quizState.correct / quizState.totalQuestions) * 100;
+  let icon, title, subtitle;
+
+  if(percentage >= 80) {
+    icon = '🏆'; title = 'Luar Biasa!';
+    subtitle = 'Masya Allah, pengetahuan Islammu sangat baik! Terus tingkatkan!';
+    launchConfetti();
+  } else if(percentage >= 60) {
+    icon = '⭐'; title = 'Bagus!';
+    subtitle = 'Alhamdulillah, kamu sudah cukup memahami. Terus belajar!';
+  } else if(percentage >= 40) {
+    icon = '📚'; title = 'Terus Belajar!';
+    subtitle = 'Masih perlu banyak belajar. Jangan menyerah, ilmu itu cahaya!';
+  } else {
+    icon = '🌱'; title = 'Awal yang Baik';
+    subtitle = 'Setiap perjalanan dimulai dari langkah pertama. Coba lagi!';
+  }
+
+  document.getElementById('quizResultIcon').textContent = icon;
+  document.getElementById('quizResultTitle').textContent = title;
+  document.getElementById('quizResultScoreBig').textContent = `${quizState.correct}/${quizState.totalQuestions}`;
+  document.getElementById('quizResultSubtitle').textContent = subtitle;
+
+  // Update progress to 100%
+  document.getElementById('quizProgressFill').style.width = '100%';
+}
+
+function updateScoreDisplay() {
+  document.getElementById('quizScoreNum').textContent = quizState.score;
+  document.getElementById('statCorrect').textContent = quizState.correct;
+  document.getElementById('statWrong').textContent = quizState.wrong;
+  document.getElementById('statStreak').textContent = quizState.streak;
+
+  // Animate score
+  document.getElementById('quizScoreNum').style.animation = 'bounceIn 0.3s ease';
+  setTimeout(() => document.getElementById('quizScoreNum').style.animation = '', 300);
+}
+
+function updateDictPanel() {
+  const container = document.getElementById('dictWords');
+  const recentWords = quizState.learnedWords.slice(-3).reverse();
+
+  container.innerHTML = recentWords.map(w => `
+    <div class="dict-word">
+      <div class="dict-word-arabic">${w.word}</div>
+      <div class="dict-word-latin">${w.latin}</div>
+      <div class="dict-word-meaning">${w.meaning}</div>
+      <span class="dict-tag">${w.category}</span>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════
+// CHAT SYSTEM
+// ═══════════════════════════════════════════
+const chatResponses = {
+  'cemas': 'Cemas itu wajar, tapi jangan biarkan menguasaimu. Allah berfirman: "Janganlah kamu bersedih, sesungguhnya Allah bersama kita." (QS. At-Taubah: 40). Cobalah ambil wudhu dan perbanyak istighfar. 🤲',
+  'sedih': 'Kesedihan adalah bagian dari ujian hidup. Ingatlah bahwa setelah kesulitan pasti ada kemudahan (QS. Al-Insyirah: 5-6). Menangislah jika perlu, lalu bangkit kembali dengan doa. 💚',
+  'doa': 'Allaahumma inni a\'uudzu bika minal-hammi wal-hazani, wal-\'ajzi wal-kasali, wal-bukhli wal-jubni, wa dhala\'id-daini wa ghalabatir-rijaal. 🤲 (Ya Allah, aku berlindung kepada-Mu dari kegelisahan dan kesedihan...)',
+  'motivasi': '"Sesungguhnya bersama kesulitan ada kemudahan." (QS. Al-Insyirah: 6). Kamu lebih kuat dari yang kamu kira. Allah tidak membebani seseorang melainkan sesuai dengan kemampuannya. 💪✨'
+};
+
+function sendQuickMsg(el) {
+  const text = el.textContent;
+  el.style.animation = 'bounceIn 0.3s ease';
+  setTimeout(() => el.style.animation = '', 300);
+
+  addMessage(text, 'user');
+
+  setTimeout(() => {
+    let response = 'Terima kasih telah berbagi. Ingatlah bahwa Allah selalu bersamamu. Apakah ada yang ingin kamu ceritakan lebih lanjut? 🌿';
+    if(text.includes('cemas')) response = chatResponses.cemas;
+    else if(text.includes('sedih')) response = chatResponses.sedih;
+    else if(text.includes('doa')) response = chatResponses.doa;
+    else if(text.includes('Motivasi')) response = chatResponses.motivasi;
+    addMessage(response, 'bot');
+  }, 1000);
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+
+  addMessage(text, 'user');
+  input.value = '';
+
+  setTimeout(() => {
+    let response = 'Terima kasih telah berbagi. Allah Maha Mendengar setiap keluh kesahmu. Tetap istiqamah dan jangan lupa dzikir hari ini. 🌙';
+    const lower = text.toLowerCase();
+    if(lower.includes('cemas') || lower.includes('khawatir') || lower.includes('takut')) response = chatResponses.cemas;
+    else if(lower.includes('sedih') || lower.includes('galau') || lower.includes('depresi')) response = chatResponses.sedih;
+    else if(lower.includes('doa') || lower.includes('berdoa')) response = chatResponses.doa;
+    else if(lower.includes('semangat') || lower.includes('motivasi') || lower.includes('lemah')) response = chatResponses.motivasi;
+    addMessage(response, 'bot');
+  }, 1200);
+}
+
+function addMessage(text, type) {
+  const container = document.getElementById('chatMsgs');
+  const msg = document.createElement('div');
+  msg.className = `msg ${type}`;
+  msg.innerHTML = `<div class="msg-bbl">${text}</div><div class="msg-time">Baru saja</div>`;
+  container.appendChild(msg);
+  container.scrollTop = container.scrollHeight;
+}
+
+// ═══════════════════════════════════════════
+// MOOD TRACKER
+// ═══════════════════════════════════════════
+const moodAdvice = {
+  'Bahagia': { bg: '#edfbf2', text: 'Alhamdulillah! Bersyukurlah atas kebahagiaan ini. "Dan jika kamu menghitung nikmat Allah, niscaya kamu tidak dapat menentukan jumlahnya." (QS. Ibrahim: 34)', btn: 'Baca Doa Syukur' },
+  'Tenang': { bg: '#e8f5f5', text: 'Ketenangan hati adalah nikmat besar. Perbanyak dzikir untuk menjaga ketenangan ini. ☺️', btn: 'Mulai Dzikir' },
+  'Biasa': { bg: '#f5f5f5', text: 'Hari yang biasa juga adalah nikmat. Gunakan waktu ini untuk meningkatkan ibadahmu. 📖', btn: 'Baca Al-Quran' },
+  'Cemas': { bg: '#fff8e8', text: 'Tenangkan hatimu dengan mengingat Allah. "Ketahuilah, hanya dengan mengingat Allah hati menjadi tenteram." (QS. Ar-Ra\'d: 28) 🤲', btn: 'Panduan Relaksasi' },
+  'Sedih': { bg: '#fff0ed', text: '"Sesungguhnya bersama kesulitan ada kemudahan." (QS. Al-Insyirah: 6). Allah tidak akan memberikan ujian di luar kemampuanmu. 💚', btn: 'Doa Penguat Hati' }
+};
+
+function selectMood(el, mood, emoji) {
+  document.querySelectorAll('.mood-emoji').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+
+  const advice = moodAdvice[mood];
+  const feedback = document.getElementById('moodFeedback');
+  feedback.style.background = advice.bg;
+  feedback.innerHTML = `<p>${advice.text}</p><button onclick="this.style.animation='pulse 0.3s';showPage('spiritual');">${advice.btn}</button>`;
+  feedback.classList.add('show');
+}
+
+// ═══════════════════════════════════════════
+// SPIRITUAL PAGE
+// ═══════════════════════════════════════════
+const dzikirData = {
+  pagi: [
+    { arab: 'بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', text: '"Dengan menyebut nama Allah yang tidak ada sesuatu pun di bumi dan di langit yang membahayakan bersama nama-Nya."', src: 'HR. Abu Dawud — 3x' },
+    { arab: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ', text: '"Kami memasuki waktu pagi dan kerajaan milik Allah, segala puji bagi Allah."', src: 'HR. Muslim — 1x' },
+    { arab: 'اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ', text: '"Ya Allah, dengan-Mu kami memasuki pagi, dengan-Mu kami memasuki petang."', src: 'HR. Tirmidzi — 1x' },
+  ],
+  petang: [
+    { arab: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ', text: '"Kami memasuki waktu petang dan kerajaan milik Allah."', src: 'HR. Muslim — 1x' },
+    { arab: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ', text: '"Ya Allah, aku memohon keselamatan di dunia dan akhirat."', src: 'HR. Ibnu Majah — 3x' },
+  ],
+  tidur: [
+    { arab: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', text: '"Dengan nama-Mu ya Allah, aku mati dan aku hidup."', src: 'HR. Bukhari — 1x' },
+    { arab: 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ', text: '"Ya Allah, lindungi aku dari azab-Mu pada hari Engkau bangkitkan hamba-hamba-Mu."', src: 'HR. Abu Dawud — 1x' },
+  ]
+};
+
+let currentDzikirType = 'pagi';
+let currentDzikirIndex = 0;
+
+function switchSpirit(type, btn) {
+  currentDzikirType = type;
+  currentDzikirIndex = 0;
+  document.querySelectorAll('.spirit-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  btn.style.animation = 'bounceIn 0.3s ease';
+  setTimeout(() => btn.style.animation = '', 300);
+  updateDzikir();
+}
+
+function updateDzikir() {
+  const data = dzikirData[currentDzikirType];
+  const item = data[currentDzikirIndex];
+  const box = document.getElementById('dailyBox');
+  box.style.animation = 'fadeInUp 0.4s ease';
+  box.innerHTML = `
+    <div class="daily-arab">${item.arab}</div>
+    <div class="daily-text">${item.text}</div>
+    <div class="daily-src">${item.src}</div>
+  `;
+  document.getElementById('spiritCounter').textContent = `${currentDzikirIndex + 1} / ${data.length}`;
+  setTimeout(() => box.style.animation = '', 400);
+}
+
+function nextDzikir() {
+  const data = dzikirData[currentDzikirType];
+  currentDzikirIndex = (currentDzikirIndex + 1) % data.length;
+  updateDzikir();
+}
+function prevDzikir() {
+  const data = dzikirData[currentDzikirType];
+  currentDzikirIndex = (currentDzikirIndex - 1 + data.length) % data.length;
+  updateDzikir();
+}
+
+// ═══════════════════════════════════════════
+// TASBIH
+// ═══════════════════════════════════════════
+let tasbihCount = 0;
+function incrementTasbih() {
+  tasbihCount++;
+  const el = document.getElementById('tasbihCount');
+  el.textContent = tasbihCount;
+  el.style.animation = 'bounceIn 0.3s ease';
+  setTimeout(() => el.style.animation = '', 300);
+
+  if(tasbihCount === 33) {
+    launchConfetti();
+    el.style.color = '#4cce6e';
+  }
+}
+function resetTasbih() {
+  tasbihCount = 0;
+  const el = document.getElementById('tasbihCount');
+  el.textContent = '0';
+  el.style.color = '#7ee8c8';
+}
+
+// ═══════════════════════════════════════════
+// WORD GAME (Mini Game Page)
+// ═══════════════════════════════════════════
+function startWordGame() {
+  const allWords = [...islamicDictionary.quran, ...islamicDictionary.hadits, ...islamicDictionary.fiqh, ...islamicDictionary.akhlaq, ...islamicDictionary.tazkiyah];
+  const word = allWords[Math.floor(Math.random() * allWords.length)];
+
+  document.getElementById('wordGameWord').textContent = word.word;
+  document.getElementById('wordGameWord').style.animation = 'bounceIn 0.5s ease';
+  document.getElementById('wordGameHint').textContent = `Kategori: ${word.category}`;
+
+  const options = [word.meaning];
+  const others = shuffleArray(allWords.filter(w => w.latin !== word.latin));
+  for(let i = 0; options.length < 4 && i < others.length; i++) {
+    if(!options.includes(others[i].meaning)) options.push(others[i].meaning);
+  }
+
+  const shuffled = shuffleArray(options);
+  const container = document.getElementById('wordGameOpts');
+  container.innerHTML = '';
+  shuffled.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'game-opt';
+    btn.textContent = opt;
+    btn.style.width = '100%';
+    btn.style.marginBottom = '8px';
+    btn.onclick = () => {
+      document.querySelectorAll('#wordGameOpts .game-opt').forEach(b => { b.disabled = true; b.classList.add('disabled'); });
+      if(opt === word.meaning) {
+        btn.classList.add('correct');
+        btn.style.animation = 'correctPop 0.5s ease';
+      } else {
+        btn.classList.add('wrong');
+        btn.style.animation = 'wrongShake 0.4s ease';
+      }
+      setTimeout(() => startWordGame(), 2000);
+    };
+    container.appendChild(btn);
+  });
+}
+
+// ═══════════════════════════════════════════
+// AYAT GAME
+// ═══════════════════════════════════════════
+const ayatQuestions = [
+  { text: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ ____', answer: 'القلوب', hint: 'QS. Ar-Ra\'d: 28' },
+  { text: 'إِنَّ مَعَ الْعُسْرِ ____', answer: 'يسرا', hint: 'QS. Al-Insyirah: 6' },
+  { text: 'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ ____', answer: 'حسبه', hint: 'QS. Ath-Thalaq: 3' },
+];
+let currentAyat = 0;
+
+function loadAyatGame() {
+  const q = ayatQuestions[currentAyat % ayatQuestions.length];
+  document.getElementById('ayatGameText').textContent = q.text;
+}
+loadAyatGame();
+
+function checkAyat() {
+  const input = document.getElementById('ayatInput');
+  const answer = input.value.trim();
+  const q = ayatQuestions[currentAyat % ayatQuestions.length];
+  const feedback = document.getElementById('ayatFeedback');
+  feedback.style.display = 'block';
+
+  if(answer === q.answer || answer.includes(q.answer)) {
+    feedback.style.background = '#edfbf2';
+    feedback.style.color = '#1d7a41';
+    feedback.textContent = '✅ Benar! Masya Allah! — ' + q.hint;
+    feedback.style.animation = 'fadeInUp 0.3s ease';
+    currentAyat++;
+    setTimeout(() => { loadAyatGame(); input.value = ''; feedback.style.display = 'none'; }, 2000);
+  } else {
+    feedback.style.background = '#fff0ed';
+    feedback.style.color = '#c0392b';
+    feedback.textContent = '❌ Coba lagi! Petunjuk: ' + q.hint;
+    feedback.style.animation = 'shake 0.4s ease';
+    input.style.animation = 'shake 0.3s ease';
+    setTimeout(() => input.style.animation = '', 300);
+  }
+}
+
+// ═══════════════════════════════════════════
+// INTERSECTION OBSERVER FOR SCROLL ANIMATIONS
+// ═══════════════════════════════════════════
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+      entry.target.style.opacity = '1';
+    }
+  });
+}, { threshold: 0.1 });
+
+// ═══════════════════════════════════════════
+// AUTH & USER STATE
+// ═══════════════════════════════════════════
+let currentUser = null;
+
+const demoUser = {
+  name: 'Ahmad Fauzi',
+  email: 'ahmad@sakina.id',
+  city: 'Jakarta',
+  phone: '',
+  bio: 'Hamba Allah yang sedang belajar menjadi lebih baik',
+  avatar: '🧕',
+  joinDate: 'Mei 2026',
+  stats: { days: 12, quiz: 87, streak: 5, chat: 23 }
+};
+
+function openModal() {
+  document.getElementById('authModal').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('authModal').classList.remove('show');
+}
+document.getElementById('authModal').addEventListener('click', function(e) {
+  if(e.target === this) closeModal();
+});
+
+function switchAuthTab(tab, btn) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.modal-form').forEach(f => f.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('form' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value.trim();
+  if(!email || !pass) {
+    shakeElement(document.querySelector('#formLogin .btn-form-primary'));
+    return;
+  }
+  loginUser({ ...demoUser, email });
+}
+
+function doRegister() {
+  const first = document.getElementById('regFirst').value.trim();
+  const last = document.getElementById('regLast').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pass = document.getElementById('regPass').value.trim();
+  const city = document.getElementById('regCity').value.trim();
+  if(!first || !email || !pass) {
+    shakeElement(document.querySelector('#formRegister .btn-form-primary'));
+    return;
+  }
+  const newUser = { ...demoUser, name: `${first} ${last}`, email, city: city || 'Indonesia',
+    stats: { days: 1, quiz: 0, streak: 1, chat: 0 } };
+  loginUser(newUser);
+}
+
+function doDemo() {
+  loginUser(demoUser);
+}
+
+function loginUser(user) {
+  currentUser = user;
+  closeModal();
+  updateHeaderAuth();
+  renderDashboard();
+  showPage('dashboard');
+}
+
+function logoutUser() {
+  currentUser = null;
+  updateHeaderAuth();
+  document.getElementById('dashLoginGate').style.display = 'flex';
+  document.getElementById('dashContent').style.display = 'none';
+}
+
+function updateHeaderAuth() {
+  const area = document.getElementById('headerAuthArea');
+  const mobileFooter = document.getElementById('mobileNavFooter');
+  if(currentUser) {
+    const initials = currentUser.name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+    area.innerHTML = `
+      <div class="header-user-chip" onclick="showPage('dashboard');return false;">
+        <div class="huc-avatar">${initials}</div>
+        <span class="huc-name">${currentUser.name.split(' ')[0]}</span>
+      </div>
+    `;
+    mobileFooter.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0 14px;">
+        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;">${initials}</div>
+        <div>
+          <div style="font-size:14px;font-weight:600;color:var(--navy);">${currentUser.name}</div>
+          <div style="font-size:11px;color:var(--muted);">${currentUser.email}</div>
+        </div>
+      </div>
+      <button onclick="logoutUser();closeMobileNav();" style="width:100%;background:var(--teal-light);color:var(--teal);border:none;padding:10px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">
+        <i class="ph ph-sign-out"></i> Keluar
+      </button>
+    `;
+  } else {
+    area.innerHTML = `<button class="btn-login-header ripple-container" onclick="openModal();addRipple(event);">
+      <i class="ph ph-sign-in"></i> <span>Masuk</span>
+    </button>`;
+    mobileFooter.innerHTML = `
+      <button class="btn-form-primary" onclick="openModal();closeMobileNav();">
+        <i class="ph ph-sign-in"></i> &nbsp;Masuk / Daftar
+      </button>
+    `;
+  }
+}
+
+function shakeElement(el) {
+  el.style.animation = 'shake 0.4s ease';
+  setTimeout(() => el.style.animation = '', 400);
+}
+
+// ═══════════════════════════════════════════
+// DASHBOARD RENDERING
+// ═══════════════════════════════════════════
+function renderDashboard() {
+  if(!currentUser) return;
+
+  // Gate visibility
+  document.getElementById('dashLoginGate').style.display = 'none';
+  document.getElementById('dashContent').style.display = 'block';
+
+  // Profile
+  document.getElementById('dashUserName').textContent = currentUser.name;
+  document.getElementById('dashUserEmail').textContent = currentUser.email;
+  document.getElementById('dashUserCity').textContent = currentUser.city || 'Indonesia';
+  document.getElementById('dashAvatarEmoji').textContent = currentUser.avatar || '🧕';
+
+  // Stats
+  const s = currentUser.stats;
+  animateNumber('dstatDays', s.days);
+  animateNumber('dstatQuiz', s.quiz);
+  animateNumber('dstatStreak', s.streak);
+  animateNumber('dstatChat', s.chat);
+
+  renderEmotionChart();
+  renderMoodWeek();
+  renderActivityList();
+  renderChatHistory();
+  spawnDashParticles();
+}
+
+function animateNumber(id, target) {
+  const el = document.getElementById(id);
+  let current = 0;
+  const step = Math.ceil(target / 20);
+  const interval = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current;
+    if(current >= target) clearInterval(interval);
+  }, 40);
+}
+
+// Emotion bar chart
+const emotionData = [
+  { label: '😊', name: 'Bahagia', count: 3, color: '#4cce6e' },
+  { label: '😌', name: 'Tenang', count: 5, color: '#2d8c8c' },
+  { label: '😐', name: 'Biasa', count: 2, color: '#b0c4c4' },
+  { label: '😟', name: 'Cemas', count: 1, color: '#f6a623' },
+  { label: '😢', name: 'Sedih', count: 1, color: '#e74c3c' },
+];
+
+function renderEmotionChart() {
+  const maxCount = Math.max(...emotionData.map(d => d.count));
+  const barsContainer = document.getElementById('emotionBarsChart');
+  barsContainer.innerHTML = '';
+  emotionData.forEach(d => {
+    const heightPct = (d.count / maxCount) * 100;
+    const wrap = document.createElement('div');
+    wrap.className = 'emotion-bar-wrap';
+    wrap.innerHTML = `
+      <div class="emotion-bar-val">${d.count}x</div>
+      <div class="emotion-bar" style="height:${heightPct}%;background:${d.color};min-height:8px;"
+           title="${d.name}: ${d.count} kali"></div>
+      <div class="emotion-bar-label">${d.label}</div>
+    `;
+    barsContainer.appendChild(wrap);
+  });
+
+  const legend = document.getElementById('emotionLegend');
+  legend.innerHTML = emotionData.map(d =>
+    `<div class="emotion-legend-item"><div class="legend-dot" style="background:${d.color}"></div>${d.name}</div>`
+  ).join('');
+}
+
+// Mood week
+const weekMoods = [
+  {day:'Sen',emoji:'😌'},{day:'Sel',emoji:'😊'},{day:'Rab',emoji:'😐'},
+  {day:'Kam',emoji:'😌'},{day:'Jum',emoji:'😊'},{day:'Sab',emoji:'😢'},{day:'Min',emoji:'😌'}
+];
+function renderMoodWeek() {
+  const container = document.getElementById('moodWeekRow');
+  const todayIdx = new Date().getDay(); // 0=Sun
+  const mapIdx = [6,0,1,2,3,4,5]; // convert to Mon-Sun idx
+  const todayMapped = mapIdx[todayIdx];
+  container.innerHTML = weekMoods.map((m, i) =>
+    `<div class="mood-day ${i === todayMapped ? 'today' : ''}" title="${m.day}">
+      <span class="mday-emoji">${m.emoji}</span>
+      <span class="mday-label">${m.day}</span>
+    </div>`
+  ).join('');
+}
+
+// Activity list
+const activityItems = [
+  { icon: '📖', iconClass: 'teal', title: 'Quiz Kamus — Tazkiyah', sub: 'Menyelesaikan 10 soal', time: '2 jam lalu', badge: 'done', badgeText: 'Selesai' },
+  { icon: '🧮', iconClass: 'green', title: 'Tasbih Digital', sub: '33 kali Subhanallah', time: '3 jam lalu', badge: 'streak', badgeText: '🔥 Streak 5' },
+  { icon: '😌', iconClass: 'gold', title: 'Mood Tracker', sub: 'Mood: Tenang', time: 'Kemarin', badge: 'done', badgeText: 'Dicatat' },
+  { icon: '📚', iconClass: 'blue', title: 'Quiz Kamus — Fiqh', sub: 'Skor: 8/10', time: 'Kemarin', badge: 'done', badgeText: 'Selesai' },
+  { icon: '💬', iconClass: 'teal', title: 'Konsultasi AI', sub: 'Topik: Ketenangan Hati', time: '2 hari lalu', badge: 'done', badgeText: 'Selesai' },
+];
+function renderActivityList() {
+  document.getElementById('activityList').innerHTML = activityItems.map(a =>
+    `<div class="activity-item">
+      <div class="activity-icon ${a.iconClass}">${a.icon}</div>
+      <div class="activity-info">
+        <strong>${a.title}</strong>
+        <span>${a.sub}</span>
+      </div>
+      <span class="activity-badge ${a.badge}">${a.badgeText}</span>
+      <span class="activity-time">${a.time}</span>
+    </div>`
+  ).join('');
+}
+
+// Chat history
+const chatHistoryItems = [
+  { topic: 'Mengatasi Kecemasan', preview: 'Cemas itu wajar, tapi jangan biarkan menguasaimu...', time: '2 jam lalu', msgs: 8 },
+  { topic: 'Mencari Ketenangan', preview: '"Ketahuilah, hanya dengan mengingat Allah hati menjadi tenteram..."', time: 'Kemarin', msgs: 6 },
+  { topic: 'Motivasi Islami', preview: '"Sesungguhnya bersama kesulitan ada kemudahan." QS. Al-Insyirah: 6...', time: '2 hari lalu', msgs: 12 },
+  { topic: 'Doa Penenang Hati', preview: 'Allaahumma inni a\'uudzu bika minal-hammi wal-hazani...', time: '3 hari lalu', msgs: 5 },
+];
+function renderChatHistory() {
+  document.getElementById('chatHistoryList').innerHTML = chatHistoryItems.map(c =>
+    `<div class="chat-hist-item" onclick="showPage('home')">
+      <div class="chat-hist-ava">🌙</div>
+      <div class="chat-hist-info">
+        <strong>${c.topic}</strong>
+        <span>${c.preview}</span>
+      </div>
+      <div class="chat-hist-meta">
+        <time>${c.time}</time>
+        <span class="msg-count">${c.msgs} pesan</span>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function spawnDashParticles() {
+  const container = document.getElementById('dashParticles');
+  container.innerHTML = '';
+  for(let i = 0; i < 15; i++) {
+    const p = document.createElement('div');
+    p.style.cssText = `position:absolute;width:${2+Math.random()*4}px;height:${2+Math.random()*4}px;
+      background:rgba(126,232,200,0.3);border-radius:50%;
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      animation:float ${3+Math.random()*3}s ease-in-out ${Math.random()*3}s infinite;`;
+    container.appendChild(p);
+  }
+}
+
+// Edit Profile
+function openEditProfile() {
+  if(!currentUser) return;
+  document.getElementById('editName').value = currentUser.name;
+  document.getElementById('editCity').value = currentUser.city || '';
+  document.getElementById('editEmail').value = currentUser.email;
+  document.getElementById('editPhone').value = currentUser.phone || '';
+  document.getElementById('editBio').value = currentUser.bio || '';
+  const card = document.getElementById('editProfileCard');
+  card.style.display = 'block';
+  card.style.animation = 'fadeInUp 0.4s ease';
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function cancelEditProfile() {
+  document.getElementById('editProfileCard').style.display = 'none';
+}
+function saveProfile() {
+  if(!currentUser) return;
+  currentUser.name = document.getElementById('editName').value.trim() || currentUser.name;
+  currentUser.city = document.getElementById('editCity').value.trim() || currentUser.city;
+  currentUser.email = document.getElementById('editEmail').value.trim() || currentUser.email;
+  currentUser.phone = document.getElementById('editPhone').value.trim();
+  currentUser.bio = document.getElementById('editBio').value.trim();
+  cancelEditProfile();
+  renderDashboard();
+  updateHeaderAuth();
+  // Toast
+  const toast = document.createElement('div');
+  toast.textContent = '✅ Profil berhasil disimpan!';
+  toast.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+    background:var(--navy);color:#fff;padding:12px 24px;border-radius:50px;font-size:13px;
+    font-weight:600;z-index:9999;animation:fadeInUp 0.3s ease;`;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2500);
+}
+
+// Show login gate if dashboard is opened without login
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.card, .reco-card, .spirit-card, .game-card').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+});
+
+</script>
+</body>
+</html>
